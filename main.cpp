@@ -13,16 +13,13 @@ int main()
     string asigCodigo[MAX_ASIGNATURAS];
     string asigNombre[MAX_ASIGNATURAS];
     int asigCreditos[MAX_ASIGNATURAS];
-    double parcial1[MAX_ASIGNATURAS];
-    double parcial2[MAX_ASIGNATURAS];
-    double seguimiento[MAX_ASIGNATURAS];
+    double notas[MAX_ASIGNATURAS][CORTES];
     int asigEstado[MAX_ASIGNATURAS];
-
 
     LlenarUsuariosDefault(nombres, usuarios, contrasenas, tiposUsers, cantidadUsers);
     Menu(nombres, usuarios, contrasenas, tiposUsers, cantidadUsers,
          asigEstudiante, asigCodigo, asigNombre, asigCreditos,
-         parcial1, parcial2, seguimiento, asigEstado, cantidadAsig);
+         notas, asigEstado, cantidadAsig);
 
     return 0;
 }

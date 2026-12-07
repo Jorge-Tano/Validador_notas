@@ -1,6 +1,7 @@
 #include "registros.h"
 
 const int MAX_ASIGNATURAS = 20;
+const int CORTES = 3;
 
 // Busca una asignatura de un estudiante por su codigo (deben coincidir los dos).
 // Recibe: los vectores de estudiante y codigo, la cantidad, el usuario y el codigo.
@@ -24,7 +25,8 @@ int BuscarAsignatura(string asigEstudiante[], string asigCodigo[], int cantidadA
 // Valida que haya espacio, que el codigo no se repita y que los creditos sean mayores que 0.
 // Las notas quedan en -1 (sin calificar) y la validacion en 0 (pendiente).
 // Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.
-void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double parcial1[], double parcial2[], double seguimiento[], int asigEstado[], int &cantidadAsig, string usuarioActual)
+void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], 
+                         double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual)
 {
     int pos;
     MostrarTitulo("NUEVA ASIGNATURA  ");
@@ -72,13 +74,14 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
         } while (asigCreditos[cantidadAsig] <= 0);
 
         asigEstudiante[cantidadAsig] = usuarioActual;
-        parcial1[cantidadAsig] = -1;
-        parcial2[cantidadAsig] = -1;
-        seguimiento[cantidadAsig] = -1;
+        for (int j = 0; j < CORTES; j++)
+        {
+            notas[cantidadAsig][j] = -1;
+        }
         asigEstado[cantidadAsig] = 0;
         cantidadAsig = cantidadAsig + 1;
 
-        system("cls");  
+        system("cls");
         cout << "==========================================" << endl;
         cout << "|       [OK] ASIGNATURA REGISTRADA       |" << endl;
         cout << "|      Ya puede ingresar sus notas       |" << endl;
@@ -90,7 +93,8 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
 // Muestra todas las asignaturas del estudiante que inicio sesion.
 // Si no tiene ninguna, muestra un aviso.
 // Recibe: los vectores de asignaturas, la cantidad y el usuario actual. No retorna.
-void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double parcial1[], double parcial2[], double seguimiento[], int asigEstado[], int cantidadAsig, string usuarioActual)
+void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
+                       double notas[][CORTES], int asigEstado[], int cantidadAsig, string usuarioActual)
 {
     int contador = 0;
     MostrarTitulo(" MIS ASIGNATURAS  ");
@@ -101,17 +105,17 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
             MostrarResultadosTxt("Asignatura: ", asigNombre[i]);
             MostrarResultadosTxt("Codigo: ", asigCodigo[i]);
             MostrarResultadosNumero("Creditos: ", asigCreditos[i]);
-            if (parcial1[i] != -1)
+            if (notas[i][0] != -1)
             {
-                MostrarResultadosDouble("Parcial 1, 25%: ", parcial1[i]);
+                MostrarResultadosDouble("Parcial 1, 25%: ", notas[i][0]);
             }
-            if (parcial2[i] != -1)
+            if (notas[i][1] != -1)
             {
-                MostrarResultadosDouble("Parcial 2, 25%: ", parcial2[i]);
+                MostrarResultadosDouble("Parcial 2, 25%: ", notas[i][1]);
             }
-            if (seguimiento[i] != -1)
+            if (notas[i][2] != -1)
             {
-                MostrarResultadosDouble("Seguimiento 50%: ", seguimiento[i]);
+                MostrarResultadosDouble("Seguimiento 50%: ", notas[i][2]);
             }
 
             if (asigEstado[i] == 0)
@@ -136,7 +140,8 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
 
 // Busca una asignatura del estudiante por codigo o por nombre y muestra sus datos.
 // Recibe: los vectores de asignaturas, la cantidad y el usuario actual. No retorna.
-void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double parcial1[], double parcial2[], double seguimiento[], int asigEstado[], int cantidadAsig, string usuarioActual)
+void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], 
+                         double notas[][CORTES], int asigEstado[], int cantidadAsig, string usuarioActual)
 {
     string buscador;
     int pos = -1;
@@ -157,17 +162,17 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
         MostrarResultadosTxt("Asignatura: ", asigNombre[pos]);
         MostrarResultadosTxt("Codigo: ", asigCodigo[pos]);
         MostrarResultadosNumero("Creditos: ", asigCreditos[pos]);
-        if (parcial1[pos] != -1)
+        if (notas[pos][0] != -1)
         {
-            MostrarResultadosDouble("Parcial 1, 25%: ", parcial1[pos]);
+            MostrarResultadosDouble("Parcial 1, 25%: ", notas[pos][0]);
         }
-        if (parcial2[pos] != -1)
+        if (notas[pos][1] != -1)
         {
-            MostrarResultadosDouble("Parcial 2, 25%: ", parcial2[pos]);
+            MostrarResultadosDouble("Parcial 2, 25%: ", notas[pos][1]);
         }
-        if (seguimiento[pos] != -1)
+        if (notas[pos][2] != -1)
         {
-            MostrarResultadosDouble("Seguimiento 50%: ", seguimiento[pos]);
+            MostrarResultadosDouble("Seguimiento 50%: ", notas[pos][2]);
         }
         if (asigEstado[pos] == 0)
         {
@@ -190,7 +195,7 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
 /* Muestra las asignaturas del estudiante, busca una por codigo o nombre y guarda la nota del corte que se escoja (1 seguimiento, 2 parcial 1, 3 parcial 2).
  Al cambiar una nota, la asignatura vuelve a quedar pendiente de validacion. Recibe: los vectores de asignaturas, la cantidad y el usuario actual. No retorna.*/
 void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
-                   double parcial1[], double parcial2[], double seguimiento[], int asigEstado[],
+                   double notas[][CORTES], int asigEstado[],
                    int cantidadAsig, string usuarioActual)
 {
     string buscador;
@@ -236,13 +241,13 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
             switch (tipoNota)
             {
             case 1:
-                seguimiento[pos] = nota;
+                notas[pos][2] = nota;
                 break;
             case 2:
-                parcial1[pos] = nota;
+                notas[pos][0] = nota;
                 break;
             case 3:
-                parcial2[pos] = nota;
+                notas[pos][1] = nota;
                 break;
             }
             asigEstado[pos] = 0;

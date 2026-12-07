@@ -2,7 +2,7 @@
 
 /* Menu del estudiante: registrar, ver, buscar asignaturas, ingresar notas o cerrar sesion.
  Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.*/
-void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double parcial1[], double parcial2[], double seguimiento[], int asigEstado[], int &cantidadAsig, string usuarioActual)
+void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual)
 {
     int opcionEstudiante;
     do
@@ -11,16 +11,16 @@ void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNom
         switch (opcionEstudiante)
         {
         case 1:
-            RegistrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, parcial1, parcial2, seguimiento, asigEstado, cantidadAsig, usuarioActual);
+            RegistrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos,  notas, asigEstado, cantidadAsig, usuarioActual);
             break;
         case 2:
-            MostrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, parcial1, parcial2, seguimiento, asigEstado, cantidadAsig, usuarioActual);
+            MostrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos,  notas, asigEstado, cantidadAsig, usuarioActual);
             break;
         case 3:
-            ConsultarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, parcial1, parcial2, seguimiento, asigEstado, cantidadAsig, usuarioActual);
+            ConsultarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos,  notas, asigEstado, cantidadAsig, usuarioActual);
             break;
         case 4:
-            IngresarNotas(asigEstudiante, asigCodigo, asigNombre, asigCreditos, parcial1, parcial2, seguimiento, asigEstado, cantidadAsig, usuarioActual);
+            IngresarNotas(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);
             break;
         case 0:
             MostrarFin(1);
@@ -38,7 +38,7 @@ void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNom
 // Recibe: los vectores de usuarios y de asignaturas y sus cantidades (por referencia). No retorna.
 void Menu(string nombres[], string usuarios[], string contrasenas[], int tiposUsers[], int &cantidadUsers,
           string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
-          double parcial1[], double parcial2[], double seguimiento[], int asigEstado[], int &cantidadAsig)
+          double notas[][CORTES], int asigEstado[], int &cantidadAsig)
 {
     int opcion, tipo, resultadoSesion, posusuario;
     do
@@ -55,7 +55,7 @@ void Menu(string nombres[], string usuarios[], string contrasenas[], int tiposUs
             case 1:
                 if (tiposUsers[posusuario] == 2)
                 {
-                    MenuEstudiante(asigEstudiante, asigCodigo, asigNombre, asigCreditos, parcial1, parcial2, seguimiento, asigEstado, cantidadAsig, usuarios[posusuario]);
+                    MenuEstudiante(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarios[posusuario]);
                 }
                 else
                 {
