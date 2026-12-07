@@ -1,0 +1,103 @@
+VALIDADOR DE NOTAS - POLI
+=========================
+Borrador - Avance 2
+
+INTEGRANTE
+Jorge Eliecer Gomez Tano - Algoritmos y Programacion 1, Grupo 73
+Prof. Miller Steven Cano Acevedo
+Politecnico Colombiano Jaime Isaza Cadavid - 2026-2
+
+
+QUE PROBLEMA RESUELVE
+Los estudiantes llevan sus notas en el cuaderno, en el celular o de memoria.
+Casi nunca saben cuanto llevan acumulado ni cuanto necesitan sacar en lo que
+falta para pasar, y se dan cuenta tarde de que van perdiendo una materia.
+
+Con este sistema el estudiante registra sus asignaturas y las notas de cada
+corte a medida que se las entregan, y el programa le muestra como va. Como el
+estudiante puede digitar mal una nota, el docente revisa las notas registradas
+y las aprueba o las corrige para que coincidan con las notas oficiales.
+
+
+QUIEN LO USA
+- Estudiante: se registra, inicia sesion, registra sus asignaturas, consulta
+  todas sus asignaturas y busca una por codigo o por nombre.
+- Docente: inicia sesion y revisa las asignaturas de los estudiantes; si las
+  notas estan bien las aprueba y si estan mal las corrige (en construccion).
+
+
+OPCIONES DEL MENU
+Menu principal:
+  1. Iniciar sesion
+  2. Registrarse (como docente o estudiante)
+  0. Salir
+
+Menu estudiante:
+  1. Registrar asignatura
+  2. Mis asignaturas
+  3. Buscar asignatura (por codigo o nombre)
+  0. Cerrar sesion
+
+Menu docente:
+  (en construccion para la entrega final)
+
+
+REGLAS DEL SISTEMA
+Cortes de cada asignatura (porcentajes fijos):
+  - Parcial 1: 25 %
+  - Parcial 2: 25 %
+  - Seguimiento: 50 %
+
+Estado de la asignatura segun la nota definitiva:
+  - Menos de 3.0            -> Reprobada
+  - De 3.0 a menos de 4.0   -> Aprobada
+  - De 4.0 a menos de 4.6   -> Buena
+  - De 4.6 a 5.0            -> Excelente
+
+Validacion del docente:
+  - Pendiente: el docente todavia no ha revisado las notas.
+  - Validada: el docente reviso las notas y las aprobo o las corrigio.
+
+Validaciones de datos:
+  - No se registran dos usuarios con el mismo nombre de usuario.
+  - Un estudiante no puede registrar dos veces el mismo codigo de asignatura.
+  - Los creditos deben ser mayores que 0.
+  - Las notas deben estar entre 0.0 y 5.0.
+  - Maximo 20 usuarios y 20 asignaturas.
+  - El inicio de sesion permite 3 intentos; al tercero la cuenta se bloquea.
+  - Las opciones del menu fuera de rango o con letras muestran un aviso.
+
+
+ORGANIZACION DEL CODIGO
+El proyecto esta organizado en librerias propias (.h) que se incluyen en el
+programa principal:
+  - componentes.h: lo visual (titulos, mensajes, menus) y la lectura de datos.
+  - registros.h:   los usuarios (usuarios de prueba, busqueda, registro e
+                   inicio de sesion).
+  - asignaturas.h: las asignaturas (registrar, mostrar y buscar).
+  - menus.h:       el menu principal y el menu del estudiante.
+  - main.cpp:    el main; solo declara los datos y llama al menu.
+
+Los datos se guardan en vectores paralelos: la misma posicion en todos los
+vectores corresponde al mismo usuario o a la misma asignatura.
+
+
+COMO COMPILAR Y EJECUTAR EN DEV-C++
+1. Guardar los 5 archivos (componentes.h, registros.h, asignaturas.h,
+   menus.h y main.cpp) en la misma carpeta.
+2. Abrir main.cpp en Dev-C++.
+3. Presionar F11 (Compilar y Ejecutar).
+
+
+USUARIOS DE PRUEBA
+  Usuario      Contrasena   Tipo
+  docente      123456       Docente
+  estudiante   123456       Estudiante
+
+
+ABSTRACT (English)
+Grade Validator is a console program in C++ for students and teachers at the
+Politecnico. Students register their courses and the grades of each term, so
+they can see how they are doing and how much they need to pass before the
+semester ends. Teachers review the grades typed by the students and approve
+or correct them, so the results match the official grades.
