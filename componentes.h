@@ -82,7 +82,7 @@ void MostrarResultadosNumero(string mensaje, int total)
 // Recibe: el rotulo y el numero. No retorna.
 void MostrarResultadosDouble(string mensaje, double total)
 {
-    cout << "|  " << left << setw(18) << mensaje << setw(20) << total << "|" << endl;
+    cout << "|  " << left << setw(18) << mensaje << setw(20) << fixed << setprecision(2) << total << "|" << endl;
 }
 
 // Muestra el mensaje de cierre segun el caso: 1 sesion cerrada,
@@ -185,6 +185,19 @@ void MostrarMenuEstudiante(int &opcionEstudiante)
     opcionEstudiante = LeerOpcion();
 }
 
+// Muestra el menu del docente y lee la opcion escogida.
+// Recibe: la variable de la opcion (por referencia). No retorna.
+void MostrarMenuDocente(int &opcionDocente)
+{
+    MostrarTitulo("   MENU DOCENTE   ");
+    cout << "|  1. Ver notas de estudiantes           |" << endl;
+    cout << "|  2. Validar notas                      |" << endl;
+    cout << "|  0. Cerrar Sesion                      |" << endl;
+    cout << "------------------------------------------" << endl;
+    cout << "|  Seleccione una opcion: ";
+    opcionDocente = LeerOpcion();
+}
+
 /* Muestra el menu de cortes y lee cual se escoge. Recibe: el tipo por referencia (1 seguimiento, 2 parcial 1, 3 parcial 2, 0 volver). No retorna. */
 void MostrarTipoNota(int &tipo)
 {
@@ -216,3 +229,4 @@ double PedirNota(string etiqueta)
     } while (nota < 0 || nota > 5);
     return nota;
 }
+

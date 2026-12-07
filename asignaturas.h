@@ -72,12 +72,78 @@ string ObtenerEstado(double definitiva)
     return estado;
 }
 
+double CalcularPromedioSemestre(string asigEstudiante[], int asigCreditos[], double notas[][CORTES], int cantidadAsig, string usuarioActual)
+{
+    double suma = 0, promedio = 0;
+    int totalCreditos = 0;
+    for (int i = 0; i < cantidadAsig; i++)
+    {
+        if (asigEstudiante[i] == usuarioActual)
+        {
+            suma = suma + CalcularDefinitiva(notas, i) * asigCreditos[i];
+            totalCreditos = totalCreditos + asigCreditos[i];
+        }
+    }
+    if (totalCreditos > 0)
+    {
+        promedio = suma / totalCreditos;
+    }
+    return promedio;
+}
+
+void MostrarFilaAsignatura(string asigCodigo[], string asigNombre[], int asigCreditos[],
+                           double notas[][CORTES], int asigEstado[], int fila)
+{
+    MostrarResultadosTxt("Asignatura: ", asigNombre[fila]);
+    MostrarResultadosTxt("Codigo: ", asigCodigo[fila]);
+    MostrarResultadosNumero("Creditos: ", asigCreditos[fila]);
+    if (notas[fila][0] != -1)
+    {
+        MostrarResultadosDouble("Parcial 1, 25%: ", notas[fila][0]);
+    }
+    if (notas[fila][1] != -1)
+    {
+        MostrarResultadosDouble("Parcial 2, 25%: ", notas[fila][1]);
+    }
+    if (notas[fila][2] != -1)
+    {
+        MostrarResultadosDouble("Seguimiento 50%: ", notas[fila][2]);
+    }
+    MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, fila));
+    MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, fila)));
+
+    if (asigEstado[fila] == 0)
+    {
+        MostrarResultadosTxt("Validacion: ", "Pendiente");
+    }
+    else
+    {
+        MostrarResultadosTxt("Validacion: ", "Realizada");
+    }
+}
+
+void MostrarCatalogoAsignatura(string catCodigo[], string catNombre[], int catCreditos[],
+                               string catDocente[], int cantidadCat)
+{
+    MostrarTitulo("CATAL. ASIGNATURA ");
+    cout << "|" << left << setw(9) << "Codigo" << setw(20) << "Asignatura"
+         << setw(4) << "Cr." << setw(7) << "Docente" << "|" << endl;
+    cout << "------------------------------------------" << endl;
+
+    for (int i = 0; i < cantidadCat; i++)
+    {
+        cout << "|" << left << setw(9) << catCodigo[i] << setw(20) << catNombre[i]
+             << setw(4) << catCreditos[i] << setw(7) << catDocente[i] << "|" << endl;
+    }
+    cout << "------------------------------------------" << endl;
+}
+
 // Registra una asignatura para el estudiante que inicio sesion.
-// Valida que haya espacio, que el codigo no se repita y que los creditos sean mayores que 0.
 // Las notas quedan en -1 (sin calificar) y la validacion en 0 (pendiente).
 // Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.
 void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
-                         double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual)
+                         double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual,
+                         string catCodigo[], string catNombre[], int catCreditos[], string catDocente[], int cantidadCat, string asigDocente[])
 {
     int pos;
     MostrarTitulo("NUEVA ASIGNATURA  ");
@@ -93,36 +159,33 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
     }
     else
     {
+        string codigo;
+        int posCat;
+
+        MostrarCatalogoAsignatura(catCodigo, catNombre, catCreditos, catDocente, cantidadCat);
         do
         {
-            IngresarDatos("Codigo: ", asigCodigo[cantidadAsig]);
-            pos = BuscarAsignatura(asigEstudiante, asigCodigo, cantidadAsig, usuarioActual, asigCodigo[cantidadAsig]);
-            if (pos != -1)
-            {
-                system("cls");
-                cout << "==========================================" << endl;
-                cout << "|    [ERROR] Asignatura ya registrada    |" << endl;
-                cout << "|      Ingrese un codigo diferente       |" << endl;
-                cout << "==========================================" << endl;
-                Sleep(4000);
-            }
-        } while (pos != -1);
+            IngresarDatos("Codigo a inscribir: ", codigo);
 
-        IngresarDatos("Nombre: ", asigNombre[cantidadAsig]);
+            posCat = BuscarDato(catCodigo, cantidadCat, codigo);
+            pos = BuscarAsignatura(asigEstudiante, asigCodigo, cantidadAsig, usuarioActual, codigo);
 
-        do
-        {
-            cout << "| > Creditos: ";
-            asigCreditos[cantidadAsig] = LeerOpcion();
-            if (asigCreditos[cantidadAsig] <= 0)
+            if (posCat == -1)
             {
-                cout << "==========================================" << endl;
-                cout << "|       [ERROR] Creditos invalidos       |" << endl;
-                cout << "|        Deben ser mayores que 0         |" << endl;
-                cout << "==========================================" << endl;
-                Sleep(4000);
+                MostrarMensaje("[ERROR] Codigo invalido");
+                Sleep(2000);
             }
-        } while (asigCreditos[cantidadAsig] <= 0);
+            else if (pos != -1)
+            {
+                MostrarMensaje("[ERROR] Ya inscrita    ");
+                Sleep(2000);
+            }
+        } while (posCat == -1 || pos  != -1);
+
+        asigCodigo[cantidadAsig] = catCodigo[posCat];
+        asigNombre[cantidadAsig] = catNombre[posCat];
+        asigCreditos[cantidadAsig] = catCreditos[posCat];
+        asigDocente[cantidadAsig] = catDocente[posCat];
 
         asigEstudiante[cantidadAsig] = usuarioActual;
         for (int j = 0; j < CORTES; j++)
@@ -153,42 +216,92 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
     {
         if (asigEstudiante[i] == usuarioActual)
         {
-            MostrarResultadosTxt("Asignatura: ", asigNombre[i]);
-            MostrarResultadosTxt("Codigo: ", asigCodigo[i]);
-            MostrarResultadosNumero("Creditos: ", asigCreditos[i]);
-            if (notas[i][0] != -1)
-            {
-                MostrarResultadosDouble("Parcial 1, 25%: ", notas[i][0]);
-            }
-            if (notas[i][1] != -1)
-            {
-                MostrarResultadosDouble("Parcial 2, 25%: ", notas[i][1]);
-            }
-            if (notas[i][2] != -1)
-            {
-                MostrarResultadosDouble("Seguimiento 50%: ", notas[i][2]);
-            }
-            MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, i));
-            MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, i)));
+            MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, i);
 
-            if (asigEstado[i] == 0)
-            {
-                MostrarResultadosTxt("Validacion: ", "Pendiente");
-            }
-            else
-            {
-                MostrarResultadosTxt("Validacion: ", "Realizada");
-            }
             contador = contador + 1;
             cout << "------------------------------------------" << endl;
         }
     }
+
     if (contador == 0)
     {
         cout << "|      SIN ASIGNATURAS REGISTRADAS       |" << endl;
         cout << "------------------------------------------" << endl;
     }
+    else
+    {
+        MostrarResultadosDouble("Prom. Semestre: ", CalcularPromedioSemestre(asigEstudiante, asigCreditos, notas, cantidadAsig, usuarioActual));
+        cout << "------------------------------------------" << endl;
+    }
+
     Pausar();
+}
+
+void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
+                             double notas[][CORTES], int asigEstado[], int cantidadAsig)
+{
+    MostrarTitulo(" NOTAS ESTUDIANTES");
+    for (int i = 0; i < cantidadAsig; i++)
+    {
+        MostrarResultadosTxt("Estudiante: ", asigEstudiante[i]);
+        MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, i);
+        cout << "------------------------------------------" << endl;
+    }
+
+    if (cantidadAsig == 0)
+    {
+        cout << "|      SIN ASIGNATURAS REGISTRADAS       |" << endl;
+        cout << "------------------------------------------" << endl;
+    }
+
+    Pausar();
+}
+
+void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombre[],
+                  double notas[][CORTES], int asigEstado[], int cantidadAsig)
+{
+    int contador = 0;
+    MostrarTitulo("  VALIDAR NOTAS   ");
+    for (int i = 0; i < cantidadAsig; i++)
+    {
+        if (asigEstado[i] == 0)
+        {
+            MostrarResultadosTxt("Asignatura: ", asigNombre[i]);
+            MostrarResultadosTxt("Estudiante: ", asigEstudiante[i]);
+            MostrarResultadosTxt("Codigo: ", asigCodigo[i]);
+            cout << "------------------------------------------" << endl;
+            contador = contador + 1;
+        }
+    }
+
+    if (contador == 0)
+    {
+        cout << "|          SIN NOTAS PENDIENTES          |" << endl;
+        cout << "------------------------------------------" << endl;
+        Pausar();
+    }
+    else
+    {
+        string usuarioEst, codigo;
+        IngresarDatos("Usuario estudiante: ", usuarioEst);
+        IngresarDatos("Codigo: ", codigo);
+        int pos = BuscarAsignatura(asigEstudiante, asigCodigo, cantidadAsig, usuarioEst, codigo);
+
+        if (pos == -1)
+        {
+            MostrarMensaje("[ERROR] No se encontro ");
+        }
+        else if (notas[pos][0] == -1 || notas[pos][1] == -1 || notas[pos][2] == -1)
+        {
+            MostrarMensaje("[ERROR] Faltan notas   ");
+        }
+        else
+        {
+            asigEstado[pos] = 1;
+            MostrarMensaje("[OK] Notas validadas   ");
+        }
+        Sleep(2000);
+    }
 }
 
 // Busca una asignatura del estudiante por codigo o por nombre y muestra sus datos.
@@ -212,33 +325,7 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
     }
     if (pos != -1)
     {
-        MostrarResultadosTxt("Asignatura: ", asigNombre[pos]);
-        MostrarResultadosTxt("Codigo: ", asigCodigo[pos]);
-        MostrarResultadosNumero("Creditos: ", asigCreditos[pos]);
-        if (notas[pos][0] != -1)
-        {
-            MostrarResultadosDouble("Parcial 1, 25%: ", notas[pos][0]);
-        }
-        if (notas[pos][1] != -1)
-        {
-            MostrarResultadosDouble("Parcial 2, 25%: ", notas[pos][1]);
-        }
-        if (notas[pos][2] != -1)
-        {
-            MostrarResultadosDouble("Seguimiento 50%: ", notas[pos][2]);
-        }
-
-        MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, pos));
-        MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, pos)));
-
-        if (asigEstado[pos] == 0)
-        {
-            MostrarResultadosTxt("Validacion: ", "Pendiente");
-        }
-        else
-        {
-            MostrarResultadosTxt("Validacion: ", "Realizada");
-        }
+        MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, pos);
         cout << "------------------------------------------" << endl;
     }
     else
