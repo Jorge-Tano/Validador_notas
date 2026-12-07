@@ -21,11 +21,62 @@ int BuscarAsignatura(string asigEstudiante[], string asigCodigo[], int cantidadA
     return pos;
 }
 
+double CalcularDefinitiva(double notas[][CORTES], int fila)
+{
+    double definitiva = 0;
+    double nota;
+
+    for (int j = 0; j < CORTES; j++)
+    {
+        nota = notas[fila][j];
+
+        if (nota == -1)
+        {
+            nota = 0;
+        }
+
+        if (j == 0 || j == 1)
+        {
+            definitiva = definitiva + nota * 0.25;
+        }
+        else
+        {
+            definitiva = definitiva + nota * 0.5;
+        }
+    }
+
+    return definitiva;
+}
+
+string ObtenerEstado(double definitiva)
+{
+    string estado;
+
+    if (definitiva < 3)
+    {
+        estado = "Reprobada";
+    }
+    else if (definitiva < 4)
+    {
+        estado = "Aprobada";
+    }
+    else if (definitiva < 4.6)
+    {
+        estado = "Buena";
+    }
+    else
+    {
+        estado = "Excelente";
+    }
+
+    return estado;
+}
+
 // Registra una asignatura para el estudiante que inicio sesion.
 // Valida que haya espacio, que el codigo no se repita y que los creditos sean mayores que 0.
 // Las notas quedan en -1 (sin calificar) y la validacion en 0 (pendiente).
 // Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.
-void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], 
+void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
                          double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual)
 {
     int pos;
@@ -117,6 +168,8 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
             {
                 MostrarResultadosDouble("Seguimiento 50%: ", notas[i][2]);
             }
+            MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, i));
+            MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, i)));
 
             if (asigEstado[i] == 0)
             {
@@ -140,7 +193,7 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
 
 // Busca una asignatura del estudiante por codigo o por nombre y muestra sus datos.
 // Recibe: los vectores de asignaturas, la cantidad y el usuario actual. No retorna.
-void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], 
+void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
                          double notas[][CORTES], int asigEstado[], int cantidadAsig, string usuarioActual)
 {
     string buscador;
@@ -174,6 +227,10 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
         {
             MostrarResultadosDouble("Seguimiento 50%: ", notas[pos][2]);
         }
+
+        MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, pos));
+        MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, pos)));
+
         if (asigEstado[pos] == 0)
         {
             MostrarResultadosTxt("Validacion: ", "Pendiente");
