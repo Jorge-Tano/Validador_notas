@@ -9,11 +9,11 @@ void LlenarUsuariosDefault(string nombres[], string usuarios[], string contrasen
 {
     nombres[cantidadUsers] = "Docente";
     usuarios[cantidadUsers] = "docente";
-    contrasenas[cantidadUsers] = "123456";
+    contrasenas[cantidadUsers] = "Claves123.";
     tiposUsers[cantidadUsers] = 1;
     nombres[cantidadUsers + 1] = "Estudiante";
     usuarios[cantidadUsers + 1] = "estudiante";
-    contrasenas[cantidadUsers + 1] = "123456";
+    contrasenas[cantidadUsers + 1] = "Claves123.";
     tiposUsers[cantidadUsers + 1] = 2;
 
     cantidadUsers += 2;

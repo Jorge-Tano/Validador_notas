@@ -35,7 +35,9 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
     }
     if (cantidadUsers == MAX_USUARIOS)
     {
-        MostrarMensaje("[ERROR] Limite de usuarios permitidos");
+        cout << "==========================================" << endl;
+        cout << "| [ERROR] Limite de Usuarios Permitidos  |" << endl;
+        cout << "==========================================" << endl;
         Sleep(4000);
     }
     else

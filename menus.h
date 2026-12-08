@@ -17,7 +17,7 @@ void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNom
                                 catCodigo, catNombre, catCreditos, catDocente, cantidadCat, asigDocente);
             break;
         case 2:
-            MostrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);
+            MostrarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual, asigDocente);
             break;
         case 3:
             ConsultarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);

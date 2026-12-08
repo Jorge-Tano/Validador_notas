@@ -253,13 +253,67 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
     }
 }
 
+// Ordena las inscripciones de mayor a menor definitiva con el metodo burbuja.
+// Cuando dos filas estan en mal orden, intercambia TODOS sus datos (vectores y notas).
+// Recibe: los vectores de inscripciones, la matriz y la cantidad. No retorna.
+void OrdenarPorDefinitiva(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
+                          string asigDocente[], double notas[][CORTES], int asigEstado[], int cantidadAsig)
+{
+    string auxTexto;
+    int auxEntero;
+    double auxNota;
+
+    for (int i = 0; i < cantidadAsig - 1; i++)
+    {
+        for (int j = 0; j < cantidadAsig - 1 - i; j++)
+        {
+            // 1. COMPARAR: si la de arriba es menor, estan en mal orden
+            if (CalcularDefinitiva(notas, j) < CalcularDefinitiva(notas, j + 1))
+            {
+                // 2. INTERCAMBIAR la fila j con la fila j + 1 (todos los datos)
+                auxTexto = asigEstudiante[j];
+                asigEstudiante[j] = asigEstudiante[j + 1];
+                asigEstudiante[j + 1] = auxTexto;
+
+                auxTexto = asigCodigo[j];
+                asigCodigo[j] = asigCodigo[j + 1];
+                asigCodigo[j + 1] = auxTexto;
+
+                auxTexto = asigNombre[j];
+                asigNombre[j] = asigNombre[j + 1];
+                asigNombre[j + 1] = auxTexto;
+
+                auxTexto = asigDocente[j];
+                asigDocente[j] = asigDocente[j + 1];
+                asigDocente[j + 1] = auxTexto;
+
+                auxEntero = asigCreditos[j];
+                asigCreditos[j] = asigCreditos[j + 1];
+                asigCreditos[j + 1] = auxEntero;
+
+                auxEntero = asigEstado[j];
+                asigEstado[j] = asigEstado[j + 1];
+                asigEstado[j + 1] = auxEntero;
+
+                for (int k = 0; k < CORTES; k++)
+                {
+                    auxNota = notas[j][k];
+                    notas[j][k] = notas[j + 1][k];
+                    notas[j + 1][k] = auxNota;
+                }
+            }
+        }
+    }
+}
+
 // Muestra todas las asignaturas del estudiante que inicio sesion.
 // Si no tiene ninguna, muestra un aviso.
 // Recibe: los vectores de asignaturas, la cantidad y el usuario actual. No retorna.
 void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
-                       double notas[][CORTES], int asigEstado[], int cantidadAsig, string usuarioActual)
+                       double notas[][CORTES], int asigEstado[], int cantidadAsig, string usuarioActual, string asigDocente[])
 {
     int contador = 0;
+    OrdenarPorDefinitiva(asigEstudiante, asigCodigo, asigNombre, asigCreditos, asigDocente, notas, asigEstado, cantidadAsig);
     MostrarTitulo(" MIS ASIGNATURAS  ");
     for (int i = 0; i < cantidadAsig; i++)
     {

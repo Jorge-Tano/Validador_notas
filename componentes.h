@@ -9,7 +9,17 @@
 #include <iomanip>
 // exporte esta libreria para leer teclas sin mostrarlas, con _getch
 #include <conio.h>
+
+
 using namespace std;
+
+// Configura la ventana de la consola: titulo y tamano (ancho de los cuadros).
+// Recibe: nada. No retorna.
+void ConfigurarConsola()
+{
+    SetConsoleTitleA("Validador de Notas");
+    system("mode con: cols=44 lines=40");
+}
 
 // Verifica que la contrasena cumpla las reglas.
 // Recibe: la contrasena. Retorna: true si cumple, false si no.
