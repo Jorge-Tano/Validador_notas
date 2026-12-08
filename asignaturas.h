@@ -143,21 +143,29 @@ void MostrarFilaAsignatura(string asigCodigo[], string asigNombre[], int asigCre
         MostrarResultadosDouble("Seguimiento 50%: ", notas[fila][2]);
     }
     MostrarResultadosDouble("Nota Definitiva: ", CalcularDefinitiva(notas, fila));
-    MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, fila)));
+
+    if (CalcularPorcentajeEvaluado(notas, fila) < 100)
+    {
+        MostrarResultadosTxt("Estado: ", "En curso");
+    }
+    else
+    {
+        MostrarResultadosTxt("Estado: ", ObtenerEstado(CalcularDefinitiva(notas, fila)));
+    }
     if (CalcularPorcentajeEvaluado(notas, fila) < 100)
     {
         double necesaria = CalcularNotaNecesaria(notas, fila);
         if (necesaria <= 0)
         {
-            MostrarResultadosTxt("Para ganar: ", "Ya gano");
+            MostrarResultadosTxt("Prom. necesario: ", "Ya gano");
         }
         else if (necesaria > 5)
         {
-            MostrarResultadosTxt("Para ganar: ", "No alcanza");
+            MostrarResultadosTxt("Prom. necesario: ", "No alcanza");
         }
         else
         {
-            MostrarResultadosDouble("Para ganar: ", necesaria);
+            MostrarResultadosDouble("Prom. necesario: ", necesaria);
         }
     }
 
@@ -378,13 +386,13 @@ void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], strin
     Pausar();
 }
 
-// Muestra estadisticas de las definitivas: cantidad, promedio, mayor, menor, aprobadas y reprobadas.
+// Muestra estadisticas de las definitivas: cantidad, promedio, mayor, menor, aprobadas, reprobadas y en curso.
 // Sirve para estudiante y docente: solo cambia el vector filtro (asigEstudiante o asigDocente).
 // Recibe: los vectores de inscripciones, la matriz, la cantidad, el filtro y el usuario. No retorna.
 void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double notas[][CORTES],
                          int cantidadAsig, string filtro[], string usuarioActual)
 {
-    int contador = 0, aprobadas = 0, reprobadas = 0;
+    int contador = 0, aprobadas = 0, reprobadas = 0, enCurso = 0;
     int posMayor = -1, posMenor = -1;
     double suma = 0, definitiva;
 
@@ -397,7 +405,11 @@ void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double no
             suma = suma + definitiva;
             contador = contador + 1;
 
-            if (definitiva >= 3)
+            if (CalcularPorcentajeEvaluado(notas, i) < 100)
+            {
+                enCurso = enCurso + 1;
+            }
+            else if (definitiva >= 3)
             {
                 aprobadas = aprobadas + 1;
             }
@@ -427,17 +439,43 @@ void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double no
         MostrarResultadosDouble("Promedio: ", suma / contador);
         MostrarResultadosNumero("Aprobadas: ", aprobadas);
         MostrarResultadosNumero("Reprobadas: ", reprobadas);
+        MostrarResultadosNumero("En curso: ", enCurso);
         DibujarBorde("├", "┤");
         MostrarResultadosDouble("Mayor: ", CalcularDefinitiva(notas, posMayor));
         MostrarResultadosTxt("  Asignatura: ", asigNombre[posMayor]);
-        MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMayor]);
+        if (asigEstudiante[posMayor] != usuarioActual)
+        {
+            MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMayor]);
+        }
         DibujarBorde("├", "┤");
         MostrarResultadosDouble("Menor: ", CalcularDefinitiva(notas, posMenor));
         MostrarResultadosTxt("  Asignatura: ", asigNombre[posMenor]);
-        MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMenor]);
+        if (asigEstudiante[posMenor] != usuarioActual)
+        {
+            MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMenor]);
+        }
     }
     DibujarBorde("╰", "╯");
     Pausar();
+}
+
+// Guarda una nota en la columna del corte escogido (1 seguimiento, 2 parcial 1, 3 parcial 2).
+// La usan el estudiante (IngresarNotas) y el docente (ValidarNotas) para no repetir el switch.
+// Recibe: la matriz de notas, la fila, el tipo de nota y la nota. No retorna.
+void GuardarNota(double notas[][CORTES], int fila, int tipoNota, double nota)
+{
+    switch (tipoNota)
+    {
+    case 1:
+        notas[fila][2] = nota;
+        break;
+    case 2:
+        notas[fila][0] = nota;
+        break;
+    case 3:
+        notas[fila][1] = nota;
+        break;
+    }
 }
 
 void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombre[],
@@ -474,17 +512,45 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
         if (pos == -1 || asigDocente[pos] != usuarioActual)
         {
             MostrarMensaje("[ERROR] No se encontro");
-        }
-        else if (notas[pos][0] == -1 || notas[pos][1] == -1 || notas[pos][2] == -1)
-        {
-            MostrarMensaje("[ERROR] Faltan notas");
+            Sleep(2000);
         }
         else
         {
-            asigEstado[pos] = 1;
-            MostrarMensaje("[OK] Notas validadas");
+            int accion, tipoNota;
+            do
+            {
+                MostrarAccionDocente(accion);
+            } while (accion < 0 || accion > 2);
+
+            if (accion == 1)
+            {
+                if (notas[pos][0] == -1 || notas[pos][1] == -1 || notas[pos][2] == -1)
+                {
+                    MostrarMensaje("[ERROR] Faltan notas");
+                }
+                else
+                {
+                    asigEstado[pos] = 1;
+                    MostrarMensaje("[OK] Notas validadas");
+                }
+                Sleep(2000);
+            }
+            else if (accion == 2)
+            {
+                do
+                {
+                    MostrarTipoNota(tipoNota);
+                } while (tipoNota < 0 || tipoNota > 3);
+
+                if (tipoNota != 0)
+                {
+                    GuardarNota(notas, pos, tipoNota, PedirNota("Nota corregida: "));
+                    asigEstado[pos] = 0;
+                    MostrarMensaje("[OK] Nota corregida");
+                    Sleep(2000);
+                }
+            }
         }
-        Sleep(2000);
     }
 }
 
@@ -570,18 +636,7 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
         if (tipoNota != 0)
         {
             nota = PedirNota("Por Favor Introduzca nota: ");
-            switch (tipoNota)
-            {
-            case 1:
-                notas[pos][2] = nota;
-                break;
-            case 2:
-                notas[pos][0] = nota;
-                break;
-            case 3:
-                notas[pos][1] = nota;
-                break;
-            }
+            GuardarNota(notas, pos, tipoNota, nota);
             asigEstado[pos] = 0;
             MostrarMensaje("[OK] Nota guardada");
             Sleep(2000);

@@ -5,7 +5,6 @@ int main()
 {
     ConfigurarConsola();
 
-
     // ===== 1. USUARIOS (vectores paralelos: fila i = un usuario) =====
     int cantidadUsers = 0;
     string nombres[MAX_USUARIOS];
@@ -32,7 +31,7 @@ int main()
 
     LlenarUsuariosDefault(nombres, usuarios, contrasenas, tiposUsers, cantidadUsers);
     LlenarCatalogoDefault(catCodigo, catNombre, catCreditos, catDocente, cantidadCat);
-
+    LlenarInscripcionesDefault(asigEstudiante, asigCodigo, asigNombre, asigCreditos, asigDocente, notas, asigEstado, cantidadAsig);
     // Menu principal: iniciar sesion, registrarse o salir.
     // Despues del login abre el menu segun el tipo de usuario.
     Menu(nombres, usuarios, contrasenas, tiposUsers, cantidadUsers,

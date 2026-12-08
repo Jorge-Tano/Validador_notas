@@ -25,7 +25,7 @@ QUIEN LO USA
   ingresa sus notas, consulta sus asignaturas, cancela una asignatura y ve
   sus estadisticas.
 - Docente: inicia sesion, ve las notas de los estudiantes de sus asignaturas,
-  valida las notas y ve las estadisticas de sus asignaturas.
+  valida o corrige las notas y ve las estadisticas de sus asignaturas.
 
 
 OPCIONES DEL MENU
@@ -45,7 +45,7 @@ Menu estudiante:
 
 Menu docente:
   1. Ver notas de estudiantes
-  2. Validar notas
+  2. Validar notas (validar o corregir una nota)
   3. Estadisticas
   0. Cerrar sesion
 
@@ -59,7 +59,9 @@ Asignaturas de primer semestre del plan 110A:
   ING01179   Algoritmos y Prog 1   4
   ING01180   Mat Discretas 1       4
   ING01435   Intro Ingenieria      2
-Todas estan asignadas al docente de prueba (usuario "docente").
+Docentes: ana.torres dicta CBS00501, ING01179, ING01180 e ING01435;
+luis.mejia dicta CBS00505 y CBS00506. Cada docente solo ve las notas de las
+asignaturas que dicta.
 
 
 REGLAS DEL SISTEMA
@@ -68,7 +70,8 @@ Cortes de cada asignatura (porcentajes fijos):
   - Parcial 2: 25 %
   - Seguimiento: 50 %
 
-Estado de la asignatura segun la nota definitiva:
+Estado de la asignatura segun la nota definitiva (solo con el 100 % evaluado;
+antes de eso aparece "En curso"):
   - Menos de 3.0            -> Reprobada
   - De 3.0 a menos de 4.0   -> Aprobada
   - De 4.0 a menos de 4.6   -> Buena
@@ -77,6 +80,8 @@ Estado de la asignatura segun la nota definitiva:
 Validacion del docente:
   - Pendiente: el docente todavia no ha revisado las notas.
   - Realizada: el docente reviso las notas y las valido.
+  - El docente puede corregir una nota; la asignatura queda pendiente para
+    que la vuelva a validar.
   - Si el estudiante cambia una nota, la asignatura vuelve a quedar pendiente.
   - Solo se pueden validar asignaturas que tengan las 3 notas.
 
@@ -100,8 +105,8 @@ CALCULOS
   - Nota necesaria para ganar: (3.0 - definitiva actual) / (porcentaje que
     falta / 100). Si da 0 o menos, ya gano; si da mas de 5, no alcanza.
   - Promedio del semestre: suma de (definitiva x creditos) / total de creditos.
-  - Estadisticas: inscripciones, promedio, aprobadas, reprobadas, la nota
-    mayor y la nota menor.
+  - Estadisticas: inscripciones, promedio, aprobadas, reprobadas, en curso,
+    la nota mayor y la nota menor.
 
 
 ORGANIZACION DEL CODIGO
@@ -113,7 +118,8 @@ cadena, cada una incluye a la anterior:
   - registros.h:   los usuarios (busqueda, registro e inicio de sesion).
   - asignaturas.h: las asignaturas (calculos, inscribir, mostrar, buscar,
                    ingresar notas, cancelar, ordenar, validar y estadisticas).
-  - datos.h:       los datos de prueba (usuarios y catalogo).
+  - datos.h:       los datos de prueba (usuarios, catalogo e inscripciones
+                   con notas).
   - menus.h:       el menu principal, el del estudiante y el del docente.
   - main.cpp:      el main; solo declara los datos, los llena y llama al menu.
 
@@ -134,8 +140,10 @@ COMO COMPILAR Y EJECUTAR
 
 USUARIOS DE PRUEBA
   Usuario      Contrasena   Tipo
-  docente      Claves123.   Docente
-  estudiante   Claves123.   Estudiante
+  ana.torres   Claves123.   Docente (ingenieria y matematicas)
+  luis.mejia   Claves123.   Docente (humanidades)
+  maria.lopez  Claves123.   Estudiante (5 asignaturas)
+  carlos.ruiz  Claves123.   Estudiante (3 asignaturas)
 
 
 ABSTRACT (English)

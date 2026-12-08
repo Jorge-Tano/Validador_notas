@@ -129,6 +129,7 @@ void MostrarMensajeConNumero(string mensaje, string texto2, int total)
     Sleep(4000);
 }
 
+
 // Muestra una linea con un rotulo y un texto, alineada al ancho del cuadro.
 // El rotulo va en blanco y el valor en amarillo.
 // Recibe: el rotulo y el texto. No retorna.
@@ -284,6 +285,20 @@ void MostrarTipoNota(int &tipo)
     DibujarBorde("╰", "╯");
     MostrarPregunta("Seleccione una opcion: ");
     tipo = LeerOpcion();
+}
+
+// Muestra que puede hacer el docente con la asignatura encontrada y lee la opcion.
+// Recibe: la variable de la accion (por referencia): 1 validar, 2 corregir, 0 volver. No retorna.
+void MostrarAccionDocente(int &accion)
+{
+    MostrarTitulo("VALIDAR NOTAS");
+    Linea("Seleccione que desea hacer:", C_ACENTO);
+    Linea("1. Validar notas", C_TEXTO);
+    Linea("2. Corregir una nota", C_TEXTO);
+    Linea("0. Menu Anterior", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
+    accion = LeerOpcion();
 }
 
 /* Pide una nota hasta que este entre 0.0 y 5.0 (con LeerOpcion, tambien rechaza letras).
