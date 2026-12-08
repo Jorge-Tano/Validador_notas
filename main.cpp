@@ -5,6 +5,7 @@ int main()
 {
     ConfigurarConsola();
 
+
     // ===== 1. USUARIOS (vectores paralelos: fila i = un usuario) =====
     int cantidadUsers = 0;
     string nombres[MAX_USUARIOS];

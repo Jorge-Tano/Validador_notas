@@ -73,7 +73,7 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
 
         tiposUsers[cantidadUsers] = tipo;
         cantidadUsers += 1;
-        system("cls");
+        LimpiarPantalla();
         cout << "==========================================" << endl;
         cout << "|        [OK] USUARIO REGISTRADO         |" << endl;
         cout << "|        Ya puede iniciar sesion         |" << endl;
@@ -97,7 +97,7 @@ int IniciarSesion(string usuarios[], string contrasenas[], int cantidadUsers, in
 
         if (intento > 0)
         {
-            system("cls");
+            LimpiarPantalla();
             MostrarMensajeConNumero("[ERROR] Datos incorrectos", "Intentos restantes: ", 3 - intento);
         }
         MostrarTitulo("  INICIAR SESION  ");

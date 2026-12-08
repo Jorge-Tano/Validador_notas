@@ -1,25 +1,4 @@
-/*Aqui estaran todos lo que tendria que ver con estilos para el proyecto*/
-#include <string>
-#include <iostream>
-// exporte esta libleria para simular un cambio de pagina, al utilizar cls en algunos componentes
-#include <cstdlib>
-// exporte esta libleria para simular un tiempo de espera con Sleep
-#include <windows.h>
-// exporte esta libleria para rellenar con espacios blancos y asi no queden estructuras desfazadas
-#include <iomanip>
-// exporte esta libreria para leer teclas sin mostrarlas, con _getch
-#include <conio.h>
-
-
-using namespace std;
-
-// Configura la ventana de la consola: titulo y tamano (ancho de los cuadros).
-// Recibe: nada. No retorna.
-void ConfigurarConsola()
-{
-    SetConsoleTitleA("Validador de Notas");
-    system("mode con: cols=44 lines=40");
-}
+#include "estilos.h"
 
 // Verifica que la contrasena cumpla las reglas.
 // Recibe: la contrasena. Retorna: true si cumple, false si no.
@@ -105,26 +84,37 @@ string LeerContrasena(string etiqueta)
     return contrasena;
 }
 
-// Limpia la pantalla y muestra el encabezado del sistema con un subtitulo.
-// Recibe: el subtitulo (18 caracteres). No retorna.
+// Limpia la pantalla y muestra el encabezado: nombre en barra amarilla y subtitulo centrado.
+// Recibe: el subtitulo. No retorna.
 void MostrarTitulo(string subtitulo)
 {
-    system("cls");
+    LimpiarPantalla();
     cout << endl;
-    cout << "==========================================" << endl;
-    cout << "|       VALIDADOR DE NOTAS - POLI        |" << endl;
-    cout << "==========================================" << endl;
-    cout << "|           " << subtitulo << "           |" << endl;
-    cout << "------------------------------------------" << endl;
+    DibujarBorde("╭", "╮");
+    LineaCentrada("VALIDADOR DE NOTAS - POLI", C_BARRA);
+    DibujarBorde("├", "┤");
+    LineaCentrada(subtitulo, C_ACENTO);
+    DibujarBorde("├", "┤");
 }
 
-// Muestra un mensaje dentro de un cuadro.
-// Recibe: el mensaje (23 caracteres). No retorna.
+// Muestra un mensaje centrado en un cuadro.
+// Si empieza por [ERROR] sale en rojo; si empieza por [OK], en verde menta.
+// Recibe: el mensaje. No retorna.
 void MostrarMensaje(string mensaje)
 {
-    cout << "==========================================" << endl;
-    cout << "|       " << mensaje << "          |" << endl;
-    cout << "==========================================" << endl;
+    string color = C_TEXTO;
+    if (mensaje.substr(0, 7) == "[ERROR]")
+    {
+        color = C_ERROR;
+    }
+    else if (mensaje.substr(0, 4) == "[OK]")
+    {
+        color = C_OK;
+    }
+
+    DibujarBorde("╭", "╮");
+    LineaCentrada(mensaje, color);
+    DibujarBorde("╰", "╯");
 }
 
 // Muestra un mensaje y un numero dentro de un cuadro y espera 4 segundos.
@@ -164,7 +154,7 @@ void MostrarResultadosDouble(string mensaje, double total)
 // Recibe: el tipo de mensaje (1, 2 o 3). No retorna.
 void MostrarFin(int tipo)
 {
-    system("cls");
+    LimpiarPantalla();
     cout << "+----------------------------------------+" << endl;
     switch (tipo)
     {
@@ -200,7 +190,7 @@ void Pausar()
 // Recibe: nada. No retorna.
 void MostrarOpcionInvalida()
 {
-    system("cls");
+    LimpiarPantalla();
     cout << "+----------------------------------------+" << endl;
     cout << "|        [ERROR] OPCION INVALIDA         |" << endl;
     cout << "|       Digite una de las opciones       |" << endl;

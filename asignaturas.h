@@ -244,7 +244,7 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
         asigEstado[cantidadAsig] = 0;
         cantidadAsig = cantidadAsig + 1;
 
-        system("cls");
+        LimpiarPantalla();
         cout << "==========================================" << endl;
         cout << "|       [OK] ASIGNATURA REGISTRADA       |" << endl;
         cout << "|      Ya puede ingresar sus notas       |" << endl;
