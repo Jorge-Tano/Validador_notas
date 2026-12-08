@@ -32,7 +32,6 @@ bool ValidarContrasena(string contrasena)
     return largoValido && tieneMayuscula && tieneMinuscula && tieneNumero;
 }
 
-// Preguntar al Profesor si es posible utilizarlo
 // Lee un numero entero o decimal del teclado. Si se escribe algo que no es numero,
 // limpia el error y retorna -1.
 // Recibe: nada. Retorna: el numero leido, o -1 si no es valido.
@@ -159,7 +158,7 @@ void MostrarResultadosDouble(string mensaje, double total)
 }
 
 // Muestra el mensaje de cierre segun el caso: 1 sesion cerrada,
-// 2 fin del programa, 3 cuenta bloqueada.
+// 2 fin del programa, 3 demasiados intentos.
 // Recibe: el tipo de mensaje (1, 2 o 3). No retorna.
 void MostrarFin(int tipo)
 {
@@ -178,9 +177,9 @@ void MostrarFin(int tipo)
         LineaCentrada("Autor: Jorge Eliecer Gomez Tano", C_BORDE);
         break;
     case 3:
-        LineaCentrada("[!] CUENTA BLOQUEADA", C_ERROR);
+        LineaCentrada("[!] DEMASIADOS INTENTOS", C_ERROR);
         LineaCentrada("Supero los 3 intentos permitidos.", C_TEXTO);
-        LineaCentrada("Comuniquese con el administrador.", C_TEXTO);
+        LineaCentrada("Vuelva a intentarlo desde el menu.", C_TEXTO);
         break;
     }
     DibujarBorde("╰", "╯");

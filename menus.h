@@ -1,6 +1,6 @@
 #include "datos.h"
 
-/* Menu del estudiante: registrar, ver, buscar asignatura, ingresar notas o cerrar sesion.
+/* Menu del estudiante: registrar, ver, buscar, ingresar notas, cancelar, estadisticas o cerrar sesion.
  Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.*/
 void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
                     double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual,
@@ -42,9 +42,10 @@ void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNom
     } while (opcionEstudiante != 0);
 }
 
+// Menu del docente: ver notas de estudiantes, validar o corregir notas, estadisticas o cerrar sesion.
+// Recibe: los vectores de inscripciones, la matriz, la cantidad, el usuario actual y el vector de docentes. No retorna.
 void MenuDocente(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[], double notas[][CORTES],
-                 int asigEstado[], int &cantidadAsig, string usuarioActual, string catCodigo[], string catNombre[], int catCreditos[],
-                 string catDocente[], int cantidadCat, string asigDocente[])
+                 int asigEstado[], int &cantidadAsig, string usuarioActual, string asigDocente[])
 {
     int opcionDocente;
     do
@@ -99,7 +100,7 @@ void Menu(string nombres[], string usuarios[], string contrasenas[], int tiposUs
                 }
                 else
                 {
-                    MenuDocente(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarios[posusuario], catCodigo, catNombre, catCreditos, catDocente, cantidadCat, asigDocente);
+                    MenuDocente(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarios[posusuario], asigDocente);
                 }
 
                 break;

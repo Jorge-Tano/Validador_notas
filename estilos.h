@@ -1,13 +1,13 @@
 /*Aqui estaran todos lo que tendria que ver con estilos para el proyecto*/
 #include <string>
 #include <iostream>
-// exporte esta libreria para usar system("mode con..."), que ajusta el tamano de la ventana
+// inclui esta libreria para usar system("mode con..."), que ajusta el tamano de la ventana
 #include <cstdlib>
-// exporte esta libleria para simular un tiempo de espera con Sleep
+// inclui esta libreria para simular un tiempo de espera con Sleep
 #include <windows.h>
-// exporte esta libleria para rellenar con espacios blancos y asi no queden estructuras desfazadas
+// inclui esta libreria para rellenar con espacios blancos y asi no queden estructuras desfasadas
 #include <iomanip>
-// exporte esta libreria para leer teclas sin mostrarlas, con _getch
+// inclui esta libreria para leer teclas sin mostrarlas, con _getch
 #include <conio.h>
 
 // Valor que activa los colores RGB (codigos ANSI) en la consola de Windows
@@ -26,7 +26,6 @@ const string C_ACENTO = "\x1b[38;2;245;196;0m";                   // amarillo Po
 const string C_ERROR = "\x1b[38;2;255;180;168m";                  // rojo suave
 const string C_OK = "\x1b[38;2;185;246;202m";                     // verde menta
 const string C_BARRA = "\x1b[48;2;245;196;0m\x1b[38;2;30;90;54m"; // barra del titulo: fondo amarillo, letra verde
-const string C_SELECCION = "\x1b[48;2;46;125;79m";                // fondo de la opcion resaltada
 const string C_NORMAL = C_FONDO + C_TEXTO;                        // volver a lo normal: fondo verde y letra blanca
 const string C_PARPADEO = "\x1b[5m";                              // lo que sigue parpadea
 const string C_SIN_PARPADEO = "\x1b[25m";                         // deja de parpadear

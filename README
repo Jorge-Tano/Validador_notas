@@ -94,7 +94,7 @@ Validaciones de datos:
   - Las notas deben estar entre 0.0 y 5.0.
   - No se puede cancelar una asignatura con mas del 75 % evaluado.
   - Maximo 20 usuarios y 20 inscripciones.
-  - El inicio de sesion permite 3 intentos; al tercero la cuenta se bloquea.
+  - El inicio de sesion permite 3 intentos; al tercero vuelve al menu principal.
   - Las opciones del menu fuera de rango o con letras muestran un aviso.
 
 

@@ -85,7 +85,7 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
 // Pide usuario y contrasena, con 3 intentos. Escribiendo 0 se vuelve al menu.
 // La contrasena se compara en la misma fila del usuario encontrado.
 // Recibe: los vectores de usuarios y contrasenas, la cantidad y la posicion (por referencia).
-// Retorna: 0 si volvio, 1 si entro, 2 si se bloqueo la cuenta.
+// Retorna: 0 si volvio, 1 si entro, 2 si fallo los 3 intentos.
 int IniciarSesion(string usuarios[], string contrasenas[], int cantidadUsers, int &posusuario)
 {
     string usuario, contrasena;

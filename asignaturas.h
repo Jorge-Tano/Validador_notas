@@ -21,6 +21,9 @@ int BuscarAsignatura(string asigEstudiante[], string asigCodigo[], int cantidadA
     return pos;
 }
 
+// Calcula la nota definitiva: Parcial 1 x 25% + Parcial 2 x 25% + Seguimiento x 50%.
+// Un corte sin nota (-1) cuenta como 0.
+// Recibe: la matriz de notas y la fila. Retorna: la definitiva.
 double CalcularDefinitiva(double notas[][CORTES], int fila)
 {
     double definitiva = 0;
@@ -81,6 +84,8 @@ double CalcularNotaNecesaria(double notas[][CORTES], int fila)
     return necesaria;
 }
 
+// Devuelve el estado segun la definitiva: Reprobada, Aprobada, Buena o Excelente.
+// Recibe: la definitiva. Retorna: el estado como texto.
 string ObtenerEstado(double definitiva)
 {
     string estado;
@@ -105,6 +110,8 @@ string ObtenerEstado(double definitiva)
     return estado;
 }
 
+// Calcula el promedio del semestre del estudiante, ponderado por creditos.
+// Recibe: los vectores de estudiante y creditos, la matriz, la cantidad y el usuario. Retorna: el promedio.
 double CalcularPromedioSemestre(string asigEstudiante[], int asigCreditos[], double notas[][CORTES], int cantidadAsig, string usuarioActual)
 {
     double suma = 0, promedio = 0;
@@ -124,6 +131,8 @@ double CalcularPromedioSemestre(string asigEstudiante[], int asigCreditos[], dou
     return promedio;
 }
 
+// Muestra los datos de una inscripcion: notas, definitiva, estado, promedio necesario y validacion.
+// Recibe: los vectores de la asignatura, la matriz, el estado y la fila. No retorna.
 void MostrarFilaAsignatura(string asigCodigo[], string asigNombre[], int asigCreditos[],
                            double notas[][CORTES], int asigEstado[], int fila)
 {
@@ -357,6 +366,8 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
     Pausar();
 }
 
+// Muestra al docente las notas de todos los estudiantes inscritos en las asignaturas que dicta.
+// Recibe: los vectores de inscripciones, la matriz, la cantidad, el vector de docentes y el usuario. No retorna.
 void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
                              double notas[][CORTES], int asigEstado[], int cantidadAsig, string asigDocente[], string usuarioActual)
 {
@@ -478,6 +489,9 @@ void GuardarNota(double notas[][CORTES], int fila, int tipoNota, double nota)
     }
 }
 
+// Muestra al docente las inscripciones pendientes; busca una por estudiante y codigo,
+// y permite validarla (si tiene las 3 notas) o corregir una nota.
+// Recibe: los vectores de inscripciones, la matriz, la cantidad, el vector de docentes y el usuario. No retorna.
 void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombre[],
                   double notas[][CORTES], int asigEstado[], int cantidadAsig, string asigDocente[], string usuarioActual)
 {
