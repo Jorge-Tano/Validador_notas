@@ -171,20 +171,31 @@ void MostrarFilaAsignatura(string asigCodigo[], string asigNombre[], int asigCre
     }
 }
 
+// Muestra el catalogo de asignaturas en una tabla con columnas separadas.
+// Recibe: los vectores del catalogo y la cantidad. No retorna.
 void MostrarCatalogoAsignatura(string catCodigo[], string catNombre[], int catCreditos[],
                                string catDocente[], int cantidadCat)
 {
-    MostrarTitulo("CATAL. ASIGNATURA ");
-    cout << "|" << left << setw(9) << "Codigo" << setw(20) << "Asignatura"
-         << setw(4) << "Cr." << setw(7) << "Docente" << "|" << endl;
-    cout << "------------------------------------------" << endl;
+    MostrarTitulo("CATALOGO DE ASIGNATURAS");
+    DibujarBorde("╰", "╯");
+
+    DibujarBordeTabla("╭", "┬", "╮");
+    cout << C_BORDE << "│ " << C_ACENTO << left << setw(9) << "Codigo";
+    cout << C_BORDE << "│ " << C_ACENTO << setw(ANCHO - 36) << "Asignatura";
+    cout << C_BORDE << "│ " << C_ACENTO << setw(4) << "Cr.";
+    cout << C_BORDE << "│ " << C_ACENTO << setw(14) << "Docente";
+    cout << C_BORDE << "│" << C_NORMAL << endl;
+    DibujarBordeTabla("├", "┼", "┤");
 
     for (int i = 0; i < cantidadCat; i++)
     {
-        cout << "|" << left << setw(9) << catCodigo[i] << setw(20) << catNombre[i]
-             << setw(4) << catCreditos[i] << setw(7) << catDocente[i] << "|" << endl;
+        cout << C_BORDE << "│ " << C_TEXTO << left << setw(9) << catCodigo[i];
+        cout << C_BORDE << "│ " << C_TEXTO << setw(ANCHO - 36) << catNombre[i];
+        cout << C_BORDE << "│ " << C_TEXTO << setw(4) << catCreditos[i];
+        cout << C_BORDE << "│ " << C_TEXTO << setw(14) << catDocente[i];
+        cout << C_BORDE << "│" << C_NORMAL << endl;
     }
-    cout << "------------------------------------------" << endl;
+    DibujarBordeTabla("╰", "┴", "╯");
 }
 
 // Registra una asignatura para el estudiante que inicio sesion.
@@ -195,15 +206,13 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
                          string catCodigo[], string catNombre[], int catCreditos[], string catDocente[], int cantidadCat, string asigDocente[])
 {
     int pos;
-    MostrarTitulo("NUEVA ASIGNATURA  ");
+    MostrarTitulo("INSCRIBIR ASIGNATURA");
 
     if (cantidadAsig == MAX_ASIGNATURAS)
     {
-        cout << "==========================================" << endl;
-        cout << "|        [ERROR] LIMITE ALCANZADO        |" << endl;
-        cout << "|       No se pueden registrar mas       |" << endl;
-        cout << "|              asignaturas               |" << endl;
-        cout << "==========================================" << endl;
+        LineaCentrada("[ERROR] LIMITE ALCANZADO", C_ERROR);
+        LineaCentrada("No se pueden registrar mas asignaturas", C_TEXTO);
+        DibujarBorde("╰", "╯");
         Sleep(4000);
     }
     else
@@ -226,7 +235,7 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
             }
             else if (pos != -1)
             {
-                MostrarMensaje("[ERROR] Ya inscrita    ");
+                MostrarMensaje("[ERROR] Ya inscrita");
                 Sleep(2000);
             }
         } while (posCat == -1 || pos != -1);
@@ -245,10 +254,10 @@ void RegistrarAsignatura(string asigEstudiante[], string asigCodigo[], string as
         cantidadAsig = cantidadAsig + 1;
 
         LimpiarPantalla();
-        cout << "==========================================" << endl;
-        cout << "|       [OK] ASIGNATURA REGISTRADA       |" << endl;
-        cout << "|      Ya puede ingresar sus notas       |" << endl;
-        cout << "==========================================" << endl;
+        DibujarBorde("╭", "╮");
+        LineaCentrada("[OK] ASIGNATURA REGISTRADA", C_OK);
+        LineaCentrada("Ya puede ingresar sus notas", C_TEXTO);
+        DibujarBorde("╰", "╯");
         Sleep(4000);
     }
 }
@@ -314,7 +323,7 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
 {
     int contador = 0;
     OrdenarPorDefinitiva(asigEstudiante, asigCodigo, asigNombre, asigCreditos, asigDocente, notas, asigEstado, cantidadAsig);
-    MostrarTitulo(" MIS ASIGNATURAS  ");
+    MostrarTitulo("MIS ASIGNATURAS");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (asigEstudiante[i] == usuarioActual)
@@ -328,13 +337,13 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
 
     if (contador == 0)
     {
-        cout << "|      SIN ASIGNATURAS REGISTRADAS       |" << endl;
-        cout << "------------------------------------------" << endl;
+        LineaCentrada("SIN ASIGNATURAS REGISTRADAS", C_ACENTO);
+        DibujarBorde("╰", "╯");
     }
     else
     {
         MostrarResultadosDouble("Prom. Semestre: ", CalcularPromedioSemestre(asigEstudiante, asigCreditos, notas, cantidadAsig, usuarioActual));
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("╰", "╯");
     }
 
     Pausar();
@@ -344,7 +353,7 @@ void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], strin
                              double notas[][CORTES], int asigEstado[], int cantidadAsig, string asigDocente[], string usuarioActual)
 {
     int contador = 0;
-    MostrarTitulo(" NOTAS ESTUDIANTES");
+    MostrarTitulo("NOTAS DE ESTUDIANTES");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (asigDocente[i] == usuarioActual)
@@ -358,8 +367,8 @@ void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], strin
     }
     if (contador == 0)
     {
-        cout << "|      SIN ASIGNATURAS REGISTRADAS       |" << endl;
-        cout << "------------------------------------------" << endl;
+        LineaCentrada("SIN ASIGNATURAS REGISTRADAS", C_ACENTO);
+        DibujarBorde("╰", "╯");
     }
 
     Pausar();
@@ -375,7 +384,7 @@ void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double no
     int posMayor = -1, posMenor = -1;
     double suma = 0, definitiva;
 
-    MostrarTitulo("  ESTADISTICAS    ");
+    MostrarTitulo("ESTADISTICAS");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (filtro[i] == usuarioActual)
@@ -406,7 +415,7 @@ void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double no
 
     if (contador == 0)
     {
-        cout << "|      SIN ASIGNATURAS REGISTRADAS       |" << endl;
+        LineaCentrada("SIN ASIGNATURAS REGISTRADAS", C_ACENTO);
     }
     else
     {
@@ -414,16 +423,16 @@ void MostrarEstadisticas(string asigEstudiante[], string asigNombre[], double no
         MostrarResultadosDouble("Promedio: ", suma / contador);
         MostrarResultadosNumero("Aprobadas: ", aprobadas);
         MostrarResultadosNumero("Reprobadas: ", reprobadas);
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("├", "┤");
         MostrarResultadosDouble("Mayor: ", CalcularDefinitiva(notas, posMayor));
         MostrarResultadosTxt("  Asignatura: ", asigNombre[posMayor]);
         MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMayor]);
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("├", "┤");
         MostrarResultadosDouble("Menor: ", CalcularDefinitiva(notas, posMenor));
         MostrarResultadosTxt("  Asignatura: ", asigNombre[posMenor]);
         MostrarResultadosTxt("  Estudiante: ", asigEstudiante[posMenor]);
     }
-    cout << "------------------------------------------" << endl;
+    DibujarBorde("╰", "╯");
     Pausar();
 }
 
@@ -431,7 +440,7 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
                   double notas[][CORTES], int asigEstado[], int cantidadAsig, string asigDocente[], string usuarioActual)
 {
     int contador = 0;
-    MostrarTitulo("  VALIDAR NOTAS   ");
+    MostrarTitulo("VALIDAR NOTAS");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (asigEstado[i] == 0 && asigDocente[i] == usuarioActual)
@@ -446,8 +455,8 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
 
     if (contador == 0)
     {
-        cout << "|          SIN NOTAS PENDIENTES          |" << endl;
-        cout << "------------------------------------------" << endl;
+        LineaCentrada("SIN NOTAS PENDIENTES", C_ACENTO);
+        DibujarBorde("╰", "╯");
         Pausar();
     }
     else
@@ -459,16 +468,16 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
 
         if (pos == -1 || asigDocente[pos] != usuarioActual)
         {
-            MostrarMensaje("[ERROR] No se encontro ");
+            MostrarMensaje("[ERROR] No se encontro");
         }
         else if (notas[pos][0] == -1 || notas[pos][1] == -1 || notas[pos][2] == -1)
         {
-            MostrarMensaje("[ERROR] Faltan notas   ");
+            MostrarMensaje("[ERROR] Faltan notas");
         }
         else
         {
             asigEstado[pos] = 1;
-            MostrarMensaje("[OK] Notas validadas   ");
+            MostrarMensaje("[OK] Notas validadas");
         }
         Sleep(2000);
     }
@@ -483,7 +492,8 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
     int pos = -1;
     int i = 0;
 
-    MostrarTitulo("BUSCAR ASIGNATURAS");
+    MostrarTitulo("CONSULTAR ASIGNATURA");
+    DibujarBorde("╰", "╯");
     IngresarDatos("Codigo o nombre: ", buscador);
     while (i < cantidadAsig && pos == -1)
     {
@@ -495,13 +505,15 @@ void ConsultarAsignatura(string asigEstudiante[], string asigCodigo[], string as
     }
     if (pos != -1)
     {
+        DibujarBorde("╭", "╮");
         MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, pos);
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("╰", "╯");
     }
     else
     {
-        cout << "|      NO SE ENCONTRO ASIGNATURA         |" << endl;
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("╭", "╮");
+        LineaCentrada("NO SE ENCONTRO ASIGNATURA", C_ERROR);
+        DibujarBorde("╰", "╯");
     }
     Pausar();
 }
@@ -516,7 +528,7 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
     int pos = -1, i = 0;
     int tipoNota;
     double nota;
-    MostrarTitulo(" INGRESAR NOTA    ");
+    MostrarTitulo("INGRESAR NOTA");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (asigEstudiante[i] == usuarioActual)
@@ -537,9 +549,9 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
 
     if (pos == -1)
     {
-        cout << "------------------------------------------" << endl;
-        cout << "|      NO SE ENCONTRO ASIGNATURA         |" << endl;
-        cout << "------------------------------------------" << endl;
+        DibujarBorde("╭", "╮");
+        LineaCentrada("NO SE ENCONTRO ASIGNATURA", C_ERROR);
+        DibujarBorde("╰", "╯");
         Sleep(2000);
     }
     else
@@ -565,7 +577,7 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
                 break;
             }
             asigEstado[pos] = 0;
-            MostrarMensaje("[OK] Nota guardada     ");
+            MostrarMensaje("[OK] Nota guardada");
             Sleep(2000);
         }
     }
@@ -581,7 +593,7 @@ void CancelarAsignatura(string asigEstudiante[], string asigCodigo[], string asi
     string codigo;
     int pos;
 
-    MostrarTitulo("CANCELAR ASIGNAT. ");
+    MostrarTitulo("CANCELAR ASIGNATURA");
     for (int i = 0; i < cantidadAsig; i++)
     {
         if (asigEstudiante[i] == usuarioActual)
@@ -596,11 +608,11 @@ void CancelarAsignatura(string asigEstudiante[], string asigCodigo[], string asi
 
     if (pos == -1)
     {
-        MostrarMensaje("[ERROR] No se encontro ");
+        MostrarMensaje("[ERROR] No se encontro");
     }
     else if (CalcularPorcentajeEvaluado(notas, pos) > 75)
     {
-        MostrarMensaje("[ERROR] Mas del 75%    ");
+        MostrarMensaje("[ERROR] Mas del 75%");
     }
     else
     {
@@ -619,7 +631,7 @@ void CancelarAsignatura(string asigEstudiante[], string asigCodigo[], string asi
             }
         }
         cantidadAsig = cantidadAsig - 1;
-        MostrarMensaje("[OK] Asig. cancelada   ");
+        MostrarMensaje("[OK] Asig. cancelada");
     }
     Sleep(2000);
 }

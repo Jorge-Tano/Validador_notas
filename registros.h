@@ -27,17 +27,16 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
     int pos;
     if (tipo == 1)
     {
-        MostrarTitulo("  NUEVO DOCENTE   ");
+        MostrarTitulo("REGISTRO DE DOCENTE");
     }
     else
     {
-        MostrarTitulo(" NUEVO ESTUDIANTE ");
+        MostrarTitulo("REGISTRO DE ESTUDIANTE");
     }
+    DibujarBorde("╰", "╯");
     if (cantidadUsers == MAX_USUARIOS)
     {
-        cout << "==========================================" << endl;
-        cout << "| [ERROR] Limite de Usuarios Permitidos  |" << endl;
-        cout << "==========================================" << endl;
+        MostrarMensaje("[ERROR] Limite de usuarios");
         Sleep(4000);
     }
     else
@@ -49,10 +48,10 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
             pos = BuscarDato(usuarios, cantidadUsers, usuarios[cantidadUsers]);
             if (pos != -1)
             {
-                cout << "==========================================" << endl;
-                cout << "|   [ERROR] Usuario ya esta registrado   |" << endl;
-                cout << "|      Ingrese un usuario diferente      |" << endl;
-                cout << "==========================================" << endl;
+                DibujarBorde("╭", "╮");
+                LineaCentrada("[ERROR] Usuario ya esta registrado", C_ERROR);
+                LineaCentrada("Ingrese un usuario diferente", C_TEXTO);
+                DibujarBorde("╰", "╯");
                 Sleep(4000);
             }
         } while (pos != -1);
@@ -62,11 +61,11 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
             contrasenas[cantidadUsers] = LeerContrasena("Contrasena: ");
             if (ValidarContrasena(contrasenas[cantidadUsers]) == false)
             {
-                cout << "==========================================" << endl;
-                cout << "|      [ERROR] Contrasena no valida      |" << endl;
-                cout << "|  Minimo 8 caracteres, una mayuscula,   |" << endl;
-                cout << "|      una minuscula y un numero         |" << endl;
-                cout << "==========================================" << endl;
+                DibujarBorde("╭", "╮");
+                LineaCentrada("[ERROR] Contrasena no valida", C_ERROR);
+                LineaCentrada("Minimo 8 caracteres, una mayuscula,", C_TEXTO);
+                LineaCentrada("una minuscula y un numero", C_TEXTO);
+                DibujarBorde("╰", "╯");
                 Sleep(4000);
             }
         } while (ValidarContrasena(contrasenas[cantidadUsers]) == false);
@@ -74,11 +73,11 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
         tiposUsers[cantidadUsers] = tipo;
         cantidadUsers += 1;
         LimpiarPantalla();
-        cout << "==========================================" << endl;
-        cout << "|        [OK] USUARIO REGISTRADO         |" << endl;
-        cout << "|        Ya puede iniciar sesion         |" << endl;
-        cout << "|      con su usuario y contrasena       |" << endl;
-        cout << "==========================================" << endl;
+        DibujarBorde("╭", "╮");
+        LineaCentrada("[OK] USUARIO REGISTRADO", C_OK);
+        LineaCentrada("Ya puede iniciar sesion", C_TEXTO);
+        LineaCentrada("con su usuario y contrasena", C_TEXTO);
+        DibujarBorde("╰", "╯");
         Sleep(5000);
     }
 }
@@ -100,9 +99,9 @@ int IniciarSesion(string usuarios[], string contrasenas[], int cantidadUsers, in
             LimpiarPantalla();
             MostrarMensajeConNumero("[ERROR] Datos incorrectos", "Intentos restantes: ", 3 - intento);
         }
-        MostrarTitulo("  INICIAR SESION  ");
-        cout << "|  (Escriba 0 en usuario para volver)    |" << endl;
-        cout << "------------------------------------------" << endl;
+        MostrarTitulo("INICIAR SESION");
+        Linea("(Escriba 0 en usuario para volver)", C_BORDE);
+        DibujarBorde("╰", "╯");
         IngresarDatos("Usuario: ", usuario);
         if (usuario == "0")
         {

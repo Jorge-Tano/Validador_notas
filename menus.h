@@ -1,6 +1,6 @@
 #include "datos.h"
 
-/* Menu del estudiante: registrar, ver, buscar asignaturas, ingresar notas o cerrar sesion.
+/* Menu del estudiante: registrar, ver, buscar asignatura, ingresar notas o cerrar sesion.
  Recibe: los vectores de asignaturas, la cantidad (por referencia) y el usuario actual. No retorna.*/
 void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNombre[], int asigCreditos[],
                     double notas[][CORTES], int asigEstado[], int &cantidadAsig, string usuarioActual,
@@ -59,7 +59,7 @@ void MenuDocente(string asigEstudiante[], string asigCodigo[], string asigNombre
             ValidarNotas(asigEstudiante, asigCodigo, asigNombre, notas, asigEstado, cantidadAsig, asigDocente, usuarioActual);
             break;
         case 3:
-            MostrarEstadisticas(asigEstudiante, asigNombre, notas, cantidadAsig, asigEstudiante, usuarioActual);
+            MostrarEstadisticas(asigEstudiante, asigNombre, notas, cantidadAsig, asigDocente, usuarioActual);
             break;
         case 0:
             MostrarFin(1);

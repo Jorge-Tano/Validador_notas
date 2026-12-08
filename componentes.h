@@ -61,7 +61,7 @@ string LeerContrasena(string etiqueta)
 {
     string contrasena = "";
     char tecla;
-    cout << "| > " << etiqueta;
+    MostrarPregunta(etiqueta);
     tecla = _getch();
     while (tecla != 13)
     {
@@ -118,35 +118,43 @@ void MostrarMensaje(string mensaje)
 }
 
 // Muestra un mensaje y un numero dentro de un cuadro y espera 4 segundos.
-// Recibe: el mensaje, el texto que acompana al numero y el numero. No retorna.
+// Recibe: el mensaje, el texto que acompana al numero y el numero (de 0 a 9). No retorna.
 void MostrarMensajeConNumero(string mensaje, string texto2, int total)
 {
-    cout << "==========================================" << endl;
-    cout << "|       " << mensaje << "        |" << endl;
-    cout << "|       " << texto2 << total << "            |" << endl;
-    cout << "==========================================" << endl;
+    char digito = '0' + total;
+    DibujarBorde("╭", "╮");
+    LineaCentrada(mensaje, C_ERROR);
+    LineaCentrada(texto2 + digito, C_ACENTO);
+    DibujarBorde("╰", "╯");
     Sleep(4000);
 }
 
 // Muestra una linea con un rotulo y un texto, alineada al ancho del cuadro.
+// El rotulo va en blanco y el valor en amarillo.
 // Recibe: el rotulo y el texto. No retorna.
 void MostrarResultadosTxt(string mensaje, string total)
 {
-    cout << "|  " << left << setw(18) << mensaje << setw(20) << total << "|" << endl;
+    cout << C_BORDE << "│" << C_TEXTO << "  " << left << setw(20) << mensaje;
+    cout << C_ACENTO << setw(ANCHO - 24) << total;
+    cout << C_BORDE << "│" << C_NORMAL << endl;
 }
 
 // Muestra una linea con un rotulo y un numero entero, alineada al ancho del cuadro.
 // Recibe: el rotulo y el numero. No retorna.
 void MostrarResultadosNumero(string mensaje, int total)
 {
-    cout << "|  " << left << setw(18) << mensaje << setw(20) << total << "|" << endl;
+    cout << C_BORDE << "│" << C_TEXTO << "  " << left << setw(20) << mensaje;
+    cout << C_ACENTO << setw(ANCHO - 24) << total;
+    cout << C_BORDE << "│" << C_NORMAL << endl;
 }
 
 // Muestra una linea con un rotulo y un numero decimal, alineada al ancho del cuadro.
 // Recibe: el rotulo y el numero. No retorna.
 void MostrarResultadosDouble(string mensaje, double total)
 {
-    cout << "|  " << left << setw(18) << mensaje << setw(20) << fixed << setprecision(2) << total << "|" << endl;
+    cout << C_BORDE << "│" << C_TEXTO << "  " << left << setw(20) << mensaje;
+    cout << C_ACENTO << setw(ANCHO - 24) << fixed << setprecision(2) << total;
+    cout << C_BORDE << "│" << C_NORMAL << endl;
 }
 
 // Muestra el mensaje de cierre segun el caso: 1 sesion cerrada,
@@ -155,34 +163,33 @@ void MostrarResultadosDouble(string mensaje, double total)
 void MostrarFin(int tipo)
 {
     LimpiarPantalla();
-    cout << "+----------------------------------------+" << endl;
+    DibujarBorde("╭", "╮");
     switch (tipo)
     {
     case 1:
-        cout << "|            Sesion cerrada              |" << endl;
-        cout << "|   Volviendo al menu principal...       |" << endl;
+        LineaCentrada("Sesion cerrada", C_ACENTO);
+        LineaCentrada("Volviendo al menu principal...", C_BORDE);
         break;
     case 2:
-        cout << "|            GRACIAS POR USAR            |" << endl;
-        cout << "|       VALIDADOR DE NOTAS - POLI        |" << endl;
-        cout << "|----------------------------------------|" << endl;
-        cout << "|    Autor: Jorge Eliecer Gomez Tano     |" << endl;
+        LineaCentrada("GRACIAS POR USAR", C_ACENTO);
+        LineaCentrada("VALIDADOR DE NOTAS - POLI", C_BARRA);
+        DibujarBorde("├", "┤");
+        LineaCentrada("Autor: Jorge Eliecer Gomez Tano", C_BORDE);
         break;
-
     case 3:
-        cout << "|          [!] CUENTA BLOQUEADA          |" << endl;
-        cout << "|   Supero los 3 intentos permitidos.    |" << endl;
-        cout << "|   Comuniquese con el administrador.    |" << endl;
+        LineaCentrada("[!] CUENTA BLOQUEADA", C_ERROR);
+        LineaCentrada("Supero los 3 intentos permitidos.", C_TEXTO);
+        LineaCentrada("Comuniquese con el administrador.", C_TEXTO);
         break;
     }
-    cout << "+----------------------------------------+" << endl;
+    DibujarBorde("╰", "╯");
 }
 
 // Detiene el programa hasta que la persona presione Enter.
 // Recibe: nada. No retorna.
 void Pausar()
 {
-    cout << "  Presione Enter para volver al menu principal...";
+    cout << C_BORDE << "  Presione Enter para volver al menu principal...";
     cin.get();
 }
 
@@ -191,11 +198,11 @@ void Pausar()
 void MostrarOpcionInvalida()
 {
     LimpiarPantalla();
-    cout << "+----------------------------------------+" << endl;
-    cout << "|        [ERROR] OPCION INVALIDA         |" << endl;
-    cout << "|       Digite una de las opciones       |" << endl;
-    cout << "|        que aparecen en el menu.        |" << endl;
-    cout << "+----------------------------------------+" << endl;
+    DibujarBorde("╭", "╮");
+    LineaCentrada("[ERROR] OPCION INVALIDA", C_ERROR);
+    LineaCentrada("Digite una de las opciones", C_TEXTO);
+    LineaCentrada("que aparecen en el menu.", C_TEXTO);
+    DibujarBorde("╰", "╯");
     Sleep(4000);
 }
 
@@ -203,7 +210,7 @@ void MostrarOpcionInvalida()
 // Recibe: la etiqueta y la variable donde se guarda lo escrito (por referencia). No retorna.
 void IngresarDatos(string etiqueta, string &respuesta)
 {
-    cout << "| > " << etiqueta;
+    MostrarPregunta(etiqueta);
     getline(cin, respuesta);
 }
 
@@ -211,13 +218,13 @@ void IngresarDatos(string etiqueta, string &respuesta)
 // Recibe: la variable del tipo (por referencia): 1 docente, 2 estudiante, 0 volver. No retorna.
 void MostrarRegistrarse(int &tipo)
 {
-    MostrarTitulo("    REGISTRARSE   ");
-    cout << "| Seleccione Tipo de Registro:           |" << endl;
-    cout << "|  1. Docente                            |" << endl;
-    cout << "|  2. Estudiante                         |" << endl;
-    cout << "|  0. Menu Anterior                      |" << endl;
-    cout << "------------------------------------------" << endl;
-    cout << "|  Seleccione una opcion: ";
+    MostrarTitulo("REGISTRARSE");
+    Linea("Seleccione Tipo de Registro:", C_ACENTO);
+    Linea("1. Docente", C_TEXTO);
+    Linea("2. Estudiante", C_TEXTO);
+    Linea("0. Menu Anterior", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
     tipo = LeerOpcion();
 }
 
@@ -225,12 +232,12 @@ void MostrarRegistrarse(int &tipo)
 // Recibe: la variable de la opcion (por referencia). No retorna.
 void MostrarMenu(int &opcion)
 {
-    MostrarTitulo("  MENU PRINCIPAL  ");
-    cout << "|  1. Iniciar sesion                     |" << endl;
-    cout << "|  2. Registrarte                        |" << endl;
-    cout << "|  0. Salir                              |" << endl;
-    cout << "------------------------------------------" << endl;
-    cout << "|  Seleccione una opcion: ";
+    MostrarTitulo("MENU PRINCIPAL");
+    Linea("1. Iniciar sesion", C_TEXTO);
+    Linea("2. Registrarte", C_TEXTO);
+    Linea("0. Salir", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
     opcion = LeerOpcion();
 }
 
@@ -238,16 +245,16 @@ void MostrarMenu(int &opcion)
 // Recibe: la variable de la opcion (por referencia). No retorna.
 void MostrarMenuEstudiante(int &opcionEstudiante)
 {
-    MostrarTitulo("  MENU ESTUDIANTE ");
-    cout << "|  1. Registrar asignatura               |" << endl;
-    cout << "|  2. Mis asignaturas                    |" << endl;
-    cout << "|  3. Buscar asignatura                  |" << endl;
-    cout << "|  4. Ingresar nota                      |" << endl;
-    cout << "|  5. Cancelar Asignatura                |" << endl;
-    cout << "|  6. Estadisticas                       |" << endl;
-    cout << "|  0. Cerrar Sesion                      |" << endl;
-    cout << "------------------------------------------" << endl;
-    cout << "|  Seleccione una opcion: ";
+    MostrarTitulo("MENU ESTUDIANTE");
+    Linea("1. Registrar asignatura", C_TEXTO);
+    Linea("2. Mis asignaturas", C_TEXTO);
+    Linea("3. Buscar asignatura", C_TEXTO);
+    Linea("4. Ingresar nota", C_TEXTO);
+    Linea("5. Cancelar asignatura", C_TEXTO);
+    Linea("6. Estadisticas", C_TEXTO);
+    Linea("0. Cerrar Sesion", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
     opcionEstudiante = LeerOpcion();
 }
 
@@ -255,27 +262,27 @@ void MostrarMenuEstudiante(int &opcionEstudiante)
 // Recibe: la variable de la opcion (por referencia). No retorna.
 void MostrarMenuDocente(int &opcionDocente)
 {
-    MostrarTitulo("   MENU DOCENTE   ");
-    cout << "|  1. Ver notas de estudiantes           |" << endl;
-    cout << "|  2. Validar notas                      |" << endl;
-    cout << "|  3. Estadisticas                       |" << endl;
-    cout << "|  0. Cerrar Sesion                      |" << endl;
-    cout << "------------------------------------------" << endl;
-    cout << "|  Seleccione una opcion: ";
+    MostrarTitulo("MENU DOCENTE");
+    Linea("1. Ver notas de estudiantes", C_TEXTO);
+    Linea("2. Validar notas", C_TEXTO);
+    Linea("3. Estadisticas", C_TEXTO);
+    Linea("0. Cerrar Sesion", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
     opcionDocente = LeerOpcion();
 }
 
 /* Muestra el menu de cortes y lee cual se escoge. Recibe: el tipo por referencia (1 seguimiento, 2 parcial 1, 3 parcial 2, 0 volver). No retorna. */
 void MostrarTipoNota(int &tipo)
 {
-    MostrarTitulo("   TIPO DE NOTA   ");
-    cout << "| Seleccione Tipo de Nota:               |" << endl;
-    cout << "|  1. Seguimiento                        |" << endl;
-    cout << "|  2. Parcial 1                          |" << endl;
-    cout << "|  3. Parcial 2                          |" << endl;
-    cout << "|  0. Menu Anterior                      |" << endl;
-    cout << "------------------------------------------" << endl;
-    cout << "|  Seleccione una opcion: ";
+    MostrarTitulo("SELECCIONAR TIPO DE NOTA");
+    Linea("Seleccione el tipo de nota:", C_ACENTO);
+    Linea("1. Seguimiento", C_TEXTO);
+    Linea("2. Parcial 1", C_TEXTO);
+    Linea("3. Parcial 2", C_TEXTO);
+    Linea("0. Menu Anterior", C_TEXTO);
+    DibujarBorde("╰", "╯");
+    MostrarPregunta("Seleccione una opcion: ");
     tipo = LeerOpcion();
 }
 
@@ -286,11 +293,11 @@ double PedirNota(string etiqueta)
     double nota;
     do
     {
-        cout << "| > " << etiqueta;
+        MostrarPregunta(etiqueta);
         nota = LeerOpcion();
         if (nota < 0 || nota > 5)
         {
-            MostrarMensaje("[ERROR] Nota 0.0 a 5.0 ");
+            MostrarMensaje("[ERROR] Nota 0.0 a 5.0");
             Sleep(3000);
         }
     } while (nota < 0 || nota > 5);

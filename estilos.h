@@ -28,13 +28,20 @@ const string C_OK = "\x1b[38;2;185;246;202m";                     // verde menta
 const string C_BARRA = "\x1b[48;2;245;196;0m\x1b[38;2;30;90;54m"; // barra del titulo: fondo amarillo, letra verde
 const string C_SELECCION = "\x1b[48;2;46;125;79m";                // fondo de la opcion resaltada
 const string C_NORMAL = C_FONDO + C_TEXTO;                        // volver a lo normal: fondo verde y letra blanca
+const string C_PARPADEO = "\x1b[5m";                              // lo que sigue parpadea
+const string C_SIN_PARPADEO = "\x1b[25m";                         // deja de parpadear
+
+// Muestra una pregunta para el usuario: una flecha amarilla que parpadea y la etiqueta en blanco.
+// Recibe: la etiqueta de la pregunta (por ejemplo "Usuario: "). No retorna.
+void MostrarPregunta(string etiqueta)
+{
+    cout << C_ACENTO << "  " << C_PARPADEO << ">" << C_SIN_PARPADEO << " " << C_TEXTO << etiqueta;
+}
 
 // Ancho total de los cuadros (incluidos los dos bordes).
 // Si se cambia este numero, todas las pantallas se ajustan solas.
 const int ANCHO = 60;
 
-// Configura la ventana de la consola: titulo y tamano (ancho de los cuadros).
-// Recibe: nada. No retorna.
 // Configura la consola: titulo, caracteres especiales (UTF-8), colores RGB y tamano.
 // Recibe: nada. No retorna.
 void ConfigurarConsola()
@@ -57,7 +64,7 @@ void ConfigurarConsola()
 void Linea(string texto, string color)
 {
     cout << C_BORDE << "│" << color << "  " << left << setw(ANCHO - 4) << texto;
-    cout << C_BORDE << "│" << C_NORMAL << endl;
+    cout << C_NORMAL << C_BORDE << "│" << C_NORMAL << endl;
 }
 
 // Dibuja una linea con el texto centrado, entre bordes, del ancho de ANCHO.
@@ -79,7 +86,7 @@ void LineaCentrada(string texto, string color)
     {
         cout << " ";
     }
-    cout << C_BORDE << "│" << C_NORMAL << endl;
+    cout << C_NORMAL << C_BORDE << "│" << C_NORMAL << endl;
 }
 
 // Limpia la pantalla dejando todo el fondo en verde Poli.
@@ -106,7 +113,30 @@ void DibujarBorde(string izquierda, string derecha)
     cout << derecha << C_NORMAL << endl;
 }
 
-void CambiarColor(int color)
+// Dibuja una linea horizontal de la tabla del catalogo, con un cruce entre cada columna.
+// Ejemplo: DibujarBordeTabla("├", "┼", "┤")  ->  ├──────┼──────┼───┼─────┤
+// Recibe: la esquina izquierda, el cruce del medio y la esquina derecha. No retorna.
+void DibujarBordeTabla(string izquierda, string medio, string derecha)
 {
-    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+    cout << C_BORDE << izquierda;
+    for (int i = 0; i < 10; i++) // columna Codigo
+    {
+        cout << "─";
+    }
+    cout << medio;
+    for (int i = 0; i < ANCHO - 35; i++) // columna Asignatura
+    {
+        cout << "─";
+    }
+    cout << medio;
+    for (int i = 0; i < 5; i++) // columna Creditos
+    {
+        cout << "─";
+    }
+    cout << medio;
+    for (int i = 0; i < 15; i++) // columna Docente
+    {
+        cout << "─";
+    }
+    cout << derecha << C_NORMAL << endl;
 }
