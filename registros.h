@@ -55,7 +55,20 @@ void Registrar(string nombres[], string usuarios[], string contrasenas[], int ti
             }
         } while (pos != -1);
 
-        IngresarDatos("Contrasena: ", contrasenas[cantidadUsers]);
+        do
+        {
+            contrasenas[cantidadUsers] = LeerContrasena("Contrasena: ");
+            if (ValidarContrasena(contrasenas[cantidadUsers]) == false)
+            {
+                cout << "==========================================" << endl;
+                cout << "|      [ERROR] Contrasena no valida      |" << endl;
+                cout << "|  Minimo 8 caracteres, una mayuscula,   |" << endl;
+                cout << "|      una minuscula y un numero         |" << endl;
+                cout << "==========================================" << endl;
+                Sleep(4000);
+            }
+        } while (ValidarContrasena(contrasenas[cantidadUsers]) == false);
+
         tiposUsers[cantidadUsers] = tipo;
         cantidadUsers += 1;
         system("cls");
@@ -96,7 +109,7 @@ int IniciarSesion(string usuarios[], string contrasenas[], int cantidadUsers, in
         else
         {
             posusuario = BuscarDato(usuarios, cantidadUsers, usuario);
-            IngresarDatos("Contrasena: ", contrasena);
+            contrasena = LeerContrasena("Contrasena: ");
             intento = intento + 1;
             if (posusuario != -1 && contrasena == contrasenas[posusuario])
             {

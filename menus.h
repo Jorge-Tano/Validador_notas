@@ -25,6 +25,12 @@ void MenuEstudiante(string asigEstudiante[], string asigCodigo[], string asigNom
         case 4:
             IngresarNotas(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);
             break;
+        case 5:
+            CancelarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, asigDocente, notas, asigEstado, cantidadAsig, usuarioActual);
+            break;
+        case 6:
+            MostrarEstadisticas(asigEstudiante, asigNombre, notas, cantidadAsig, asigEstudiante, usuarioActual);
+            break;
         case 0:
             MostrarFin(1);
             Sleep(2000);
@@ -47,16 +53,13 @@ void MenuDocente(string asigEstudiante[], string asigCodigo[], string asigNombre
         switch (opcionDocente)
         {
         case 1:
-            MostrarNotasEstudiantes(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig);
+            MostrarNotasEstudiantes(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, asigDocente, usuarioActual);
             break;
         case 2:
-            ValidarNotas(asigEstudiante, asigCodigo, asigNombre, notas, asigEstado, cantidadAsig);
+            ValidarNotas(asigEstudiante, asigCodigo, asigNombre, notas, asigEstado, cantidadAsig, asigDocente, usuarioActual);
             break;
         case 3:
-            ConsultarAsignatura(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);
-            break;
-        case 4:
-            IngresarNotas(asigEstudiante, asigCodigo, asigNombre, asigCreditos, notas, asigEstado, cantidadAsig, usuarioActual);
+            MostrarEstadisticas(asigEstudiante, asigNombre, notas, cantidadAsig, asigEstudiante, usuarioActual);
             break;
         case 0:
             MostrarFin(1);

@@ -7,7 +7,41 @@
 #include <windows.h>
 // exporte esta libleria para rellenar con espacios blancos y asi no queden estructuras desfazadas
 #include <iomanip>
+// exporte esta libreria para leer teclas sin mostrarlas, con _getch
+#include <conio.h>
 using namespace std;
+
+// Verifica que la contrasena cumpla las reglas.
+// Recibe: la contrasena. Retorna: true si cumple, false si no.
+bool ValidarContrasena(string contrasena)
+{
+    bool largoValido = false;
+    bool tieneMayuscula = false;
+    bool tieneMinuscula = false;
+    bool tieneNumero = false;
+
+    if (contrasena.length() >= 8)
+    {
+        largoValido = true;
+    }
+    for (int i = 0; i < contrasena.length(); i++)
+    {
+        if (contrasena[i] >= 'A' && contrasena[i] <= 'Z')
+        {
+            tieneMayuscula = true;
+        }
+        if (contrasena[i] >= 'a' && contrasena[i] <= 'z')
+        {
+            tieneMinuscula = true;
+        }
+        if (contrasena[i] >= '0' && contrasena[i] <= '9')
+        {
+            tieneNumero = true;
+        }
+    }
+
+    return largoValido && tieneMayuscula && tieneMinuscula && tieneNumero;
+}
 
 // Preguntar al Profesor si es posible utilizarlo
 // Lee un numero entero o decimal del teclado. Si se escribe algo que no es numero,
@@ -29,6 +63,36 @@ double LeerOpcion()
     }
 
     return opcion;
+}
+
+// Lee la contrasena tecla por tecla mostrando * en vez de las letras.
+// Enter (13) termina; Backspace (8) borra el ultimo caracter.
+// Recibe: la etiqueta a mostrar. Retorna: la contrasena escrita.
+string LeerContrasena(string etiqueta)
+{
+    string contrasena = "";
+    char tecla;
+    cout << "| > " << etiqueta;
+    tecla = _getch();
+    while (tecla != 13)
+    {
+        if (tecla == 8)
+        {
+            if (contrasena.length() > 0)
+            {
+                contrasena = contrasena.substr(0, contrasena.length() - 1);
+                cout << "\b \b";
+            }
+        }
+        else
+        {
+            contrasena = contrasena + tecla;
+            cout << "*";
+        }
+        tecla = _getch();
+    }
+    cout << endl;
+    return contrasena;
 }
 
 // Limpia la pantalla y muestra el encabezado del sistema con un subtitulo.
@@ -179,6 +243,8 @@ void MostrarMenuEstudiante(int &opcionEstudiante)
     cout << "|  2. Mis asignaturas                    |" << endl;
     cout << "|  3. Buscar asignatura                  |" << endl;
     cout << "|  4. Ingresar nota                      |" << endl;
+    cout << "|  5. Cancelar Asignatura                |" << endl;
+    cout << "|  6. Estadisticas                       |" << endl;
     cout << "|  0. Cerrar Sesion                      |" << endl;
     cout << "------------------------------------------" << endl;
     cout << "|  Seleccione una opcion: ";
@@ -192,6 +258,7 @@ void MostrarMenuDocente(int &opcionDocente)
     MostrarTitulo("   MENU DOCENTE   ");
     cout << "|  1. Ver notas de estudiantes           |" << endl;
     cout << "|  2. Validar notas                      |" << endl;
+    cout << "|  3. Estadisticas                       |" << endl;
     cout << "|  0. Cerrar Sesion                      |" << endl;
     cout << "------------------------------------------" << endl;
     cout << "|  Seleccione una opcion: ";
@@ -229,4 +296,3 @@ double PedirNota(string etiqueta)
     } while (nota < 0 || nota > 5);
     return nota;
 }
-
