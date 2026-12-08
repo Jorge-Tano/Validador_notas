@@ -189,7 +189,7 @@ void MostrarFin(int tipo)
 // Recibe: nada. No retorna.
 void Pausar()
 {
-    cout << C_BORDE << "  Presione Enter para volver al menu principal...";
+    cout << C_BORDE << "  Presione Enter para volver al menu...";
     cin.get();
 }
 

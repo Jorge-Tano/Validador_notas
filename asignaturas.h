@@ -331,7 +331,7 @@ void MostrarAsignatura(string asigEstudiante[], string asigCodigo[], string asig
             MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, i);
 
             contador = contador + 1;
-            cout << "------------------------------------------" << endl;
+            DibujarBorde("├", "┤");
         }
     }
 
@@ -361,13 +361,17 @@ void MostrarNotasEstudiantes(string asigEstudiante[], string asigCodigo[], strin
 
             MostrarResultadosTxt("Estudiante: ", asigEstudiante[i]);
             MostrarFilaAsignatura(asigCodigo, asigNombre, asigCreditos, notas, asigEstado, i);
-            cout << "------------------------------------------" << endl;
+            DibujarBorde("├", "┤");
             contador = contador + 1;
         }
     }
     if (contador == 0)
     {
         LineaCentrada("SIN ASIGNATURAS REGISTRADAS", C_ACENTO);
+        DibujarBorde("╰", "╯");
+    }
+    else
+    {
         DibujarBorde("╰", "╯");
     }
 
@@ -448,7 +452,7 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
             MostrarResultadosTxt("Asignatura: ", asigNombre[i]);
             MostrarResultadosTxt("Estudiante: ", asigEstudiante[i]);
             MostrarResultadosTxt("Codigo: ", asigCodigo[i]);
-            cout << "------------------------------------------" << endl;
+            DibujarBorde("├", "┤");
             contador = contador + 1;
         }
     }
@@ -462,6 +466,7 @@ void ValidarNotas(string asigEstudiante[], string asigCodigo[], string asigNombr
     else
     {
         string usuarioEst, codigo;
+        DibujarBorde("╰", "╯");
         IngresarDatos("Usuario estudiante: ", usuarioEst);
         IngresarDatos("Codigo: ", codigo);
         int pos = BuscarAsignatura(asigEstudiante, asigCodigo, cantidadAsig, usuarioEst, codigo);
@@ -533,9 +538,10 @@ void IngresarNotas(string asigEstudiante[], string asigCodigo[], string asigNomb
     {
         if (asigEstudiante[i] == usuarioActual)
         {
-            cout << "| " << asigCodigo[i] << "  " << asigNombre[i] << endl;
+            Linea(asigCodigo[i] + "  " + asigNombre[i], C_TEXTO);
         }
     }
+    DibujarBorde("╰", "╯");
 
     IngresarDatos("Codigo o Nombre: ", buscador);
     while (i < cantidadAsig && pos == -1)
@@ -598,10 +604,12 @@ void CancelarAsignatura(string asigEstudiante[], string asigCodigo[], string asi
     {
         if (asigEstudiante[i] == usuarioActual)
         {
-            cout << "| " << asigCodigo[i] << "  " << asigNombre[i]
-                 << "  (" << CalcularPorcentajeEvaluado(notas, i) << "% evaluado)" << endl;
+            cout << C_BORDE << "│" << C_TEXTO << "  " << left << setw(ANCHO - 11) << (asigCodigo[i] + "  " + asigNombre[i]);
+            cout << C_ACENTO << right << setw(3) << CalcularPorcentajeEvaluado(notas, i) << "%   ";
+            cout << C_BORDE << "│" << C_NORMAL << endl;
         }
     }
+    DibujarBorde("╰", "╯");
 
     IngresarDatos("Codigo a cancelar: ", codigo);
     pos = BuscarAsignatura(asigEstudiante, asigCodigo, cantidadAsig, usuarioActual, codigo);

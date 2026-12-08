@@ -1,7 +1,7 @@
 /*Aqui estaran todos lo que tendria que ver con estilos para el proyecto*/
 #include <string>
 #include <iostream>
-// exporte esta libleria para simular un cambio de pagina, al utilizar cls en algunos componentes
+// exporte esta libreria para usar system("mode con..."), que ajusta el tamano de la ventana
 #include <cstdlib>
 // exporte esta libleria para simular un tiempo de espera con Sleep
 #include <windows.h>
