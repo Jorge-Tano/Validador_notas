@@ -1,39 +1,29 @@
 VALIDADOR DE NOTAS - POLI
 =========================
 Entrega final
-
 INTEGRANTE
-Jorge Eliecer Gomez Tano - Algoritmos y Programacion 1, Grupo 73
+Jorge Eliecer Gomez Tano
+Algoritmos y Programacion 1, Grupo 73
 Prof. Miller Steven Cano Acevedo
 Politecnico Colombiano Jaime Isaza Cadavid - 2026-2
-
-
 QUE PROBLEMA RESUELVE
 Los estudiantes llevan sus notas en el cuaderno, en el celular o de memoria.
 Casi nunca saben cuanto llevan acumulado ni cuanto necesitan sacar en lo que
 falta para pasar, y se dan cuenta tarde de que van perdiendo una materia.
-
 Con este sistema el estudiante inscribe sus asignaturas y las notas de cada
 corte a medida que se las entregan, y el programa le muestra como va y cuanto
 necesita para ganar. Como el estudiante puede digitar mal una nota, el docente
 revisa las notas registradas y las valida para que coincidan con las notas
 oficiales.
-
-
-QUIEN LO USA
-- Estudiante: se registra, inicia sesion, inscribe asignaturas del catalogo,
+QUIEN LO USA- Estudiante: se registra, inicia sesion, inscribe asignaturas del catalogo,
   ingresa sus notas, consulta sus asignaturas, cancela una asignatura y ve
-  sus estadisticas.
-- Docente: inicia sesion, ve las notas de los estudiantes de sus asignaturas,
+  sus estadisticas.- Docente: inicia sesion, ve las notas de los estudiantes de sus asignaturas,
   valida o corrige las notas y ve las estadisticas de sus asignaturas.
-
-
 OPCIONES DEL MENU
 Menu principal:
   1. Iniciar sesion
   2. Registrarse (como docente o estudiante)
   0. Salir
-
 Menu estudiante:
   1. Registrar asignatura (escoge del catalogo por codigo)
   2. Mis asignaturas (ordenadas de mayor a menor definitiva)
@@ -42,14 +32,11 @@ Menu estudiante:
   5. Cancelar asignatura
   6. Estadisticas
   0. Cerrar sesion
-
 Menu docente:
   1. Ver notas de estudiantes
   2. Validar notas (validar o corregir una nota)
   3. Estadisticas
   0. Cerrar sesion
-
-
 CATALOGO DE ASIGNATURAS
 Asignaturas de primer semestre del plan 110A:
   Codigo     Asignatura            Creditos
@@ -62,21 +49,17 @@ Asignaturas de primer semestre del plan 110A:
 Docentes: ana.torres dicta CBS00501, ING01179, ING01180 e ING01435;
 luis.mejia dicta CBS00505 y CBS00506. Cada docente solo ve las notas de las
 asignaturas que dicta.
-
-
 REGLAS DEL SISTEMA
 Cortes de cada asignatura (porcentajes fijos):
   - Parcial 1: 25 %
   - Parcial 2: 25 %
   - Seguimiento: 50 %
-
 Estado de la asignatura segun la nota definitiva (solo con el 100 % evaluado;
 antes de eso aparece "En curso"):
   - Menos de 3.0            -> Reprobada
   - De 3.0 a menos de 4.0   -> Aprobada
   - De 4.0 a menos de 4.6   -> Buena
   - De 4.6 a 5.0            -> Excelente
-
 Validacion del docente:
   - Pendiente: el docente todavia no ha revisado las notas.
   - Realizada: el docente reviso las notas y las valido.
@@ -84,7 +67,6 @@ Validacion del docente:
     que la vuelva a validar.
   - Si el estudiante cambia una nota, la asignatura vuelve a quedar pendiente.
   - Solo se pueden validar asignaturas que tengan las 3 notas.
-
 Validaciones de datos:
   - No se registran dos usuarios con el mismo nombre de usuario.
   - La contrasena debe tener minimo 8 caracteres, una mayuscula, una
@@ -96,8 +78,6 @@ Validaciones de datos:
   - Maximo 20 usuarios y 20 inscripciones.
   - El inicio de sesion permite 3 intentos; al tercero vuelve al menu principal.
   - Las opciones del menu fuera de rango o con letras muestran un aviso.
-
-
 CALCULOS
   - Definitiva: Parcial 1 x 0.25 + Parcial 2 x 0.25 + Seguimiento x 0.5
     (un corte sin nota cuenta como 0).
@@ -107,8 +87,6 @@ CALCULOS
   - Promedio del semestre: suma de (definitiva x creditos) / total de creditos.
   - Estadisticas: inscripciones, promedio, aprobadas, reprobadas, en curso,
     la nota mayor y la nota menor.
-
-
 ORGANIZACION DEL CODIGO
 El proyecto esta organizado en librerias propias (.h) que se incluyen en
 cadena, cada una incluye a la anterior:
@@ -116,36 +94,37 @@ cadena, cada una incluye a la anterior:
                    (bordes, lineas, limpiar pantalla).
   - componentes.h: lo visual (titulos, mensajes, menus) y la lectura de datos.
   - registros.h:   los usuarios (busqueda, registro e inicio de sesion).
-  - asignaturas.h: las asignaturas (calculos, inscribir, mostrar, buscar,
-                   ingresar notas, cancelar, ordenar, validar y estadisticas).
+  - calculos.h:    los calculos de las notas (definitiva, porcentaje evaluado,
+                   nota necesaria, estado y promedio del semestre) y la
+                   busqueda de una inscripcion.
+  - asignaturas.h: lo del estudiante (inscribir, mostrar, ordenar, buscar,
+                   ingresar notas, cancelar) y lo que usan los dos (mostrar
+                   una asignatura y estadisticas).
+  - docente.h:     lo del docente (ver notas de sus estudiantes, validar y
+                   corregir notas).
   - datos.h:       los datos de prueba (usuarios, catalogo e inscripciones
                    con notas).
   - menus.h:       el menu principal, el del estudiante y el del docente.
   - main.cpp:      el main; solo declara los datos, los llena y llama al menu.
-
 Los datos se guardan en vectores paralelos: la misma posicion en todos los
 vectores corresponde al mismo usuario, a la misma asignatura del catalogo o a
 la misma inscripcion. Las notas se guardan en una matriz: cada fila es una
 inscripcion y cada columna un corte (0 = Parcial 1, 1 = Parcial 2,
 2 = Seguimiento). El valor -1 significa que el corte no tiene nota.
-
-
-COMO COMPILAR Y EJECUTAR
-1. Guardar los 7 archivos (estilos.h, componentes.h, registros.h,
-   asignaturas.h, datos.h, menus.h y main.cpp) en la misma carpeta.
-2. Abrir una terminal (PowerShell) en esa carpeta.
-3. Compilar y ejecutar con:
-   g++ main.cpp -o main; if ($?) { start main.exe }
-
-
+COMO COMPILAR Y EJECUTAR EN DEV-C++
+1. Descomprimir GomezTano.zip y dejar los 9 archivos (estilos.h,
+   componentes.h, registros.h, calculos.h, asignaturas.h, docente.h,
+   datos.h, menus.h y main.cpp) en la misma carpeta.
+2. Abrir main.cpp en Dev-C++ (Archivo > Abrir). Los archivos .h no se abren:
+   main.cpp los incluye.
+3. Presionar F11 (Ejecutar > Compilar y Ejecutar).
+4. Los colores y los bordes necesitan Windows 10 o superior.
 USUARIOS DE PRUEBA
   Usuario      Contrasena   Tipo
   ana.torres   Claves123.   Docente (ingenieria y matematicas)
   luis.mejia   Claves123.   Docente (humanidades)
   maria.lopez  Claves123.   Estudiante (5 asignaturas)
   carlos.ruiz  Claves123.   Estudiante (3 asignaturas)
-
-
 ABSTRACT (English)
 Grade Validator is a console program in C++ for students and teachers at the
 Politecnico. Students enroll in courses from a catalog and register the grades

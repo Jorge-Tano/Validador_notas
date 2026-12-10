@@ -1,4 +1,4 @@
-#include "asignaturas.h"
+#include "docente.h"
 
 const int MAX_CATALOGO = 10;
 
