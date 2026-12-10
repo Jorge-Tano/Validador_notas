@@ -18,8 +18,8 @@ void LlenarUsuariosDefault(string nombres[], string usuarios[], string contrasen
     usuarios[cantidadUsers + 2] = "maria.lopez";
     contrasenas[cantidadUsers + 2] = "Claves123.";
     tiposUsers[cantidadUsers + 2] = 2;
-    nombres[cantidadUsers + 3] = "Carlos Ruiz";
-    usuarios[cantidadUsers + 3] = "carlos.ruiz";
+    nombres[cantidadUsers + 3] = "Jorge Tano";
+    usuarios[cantidadUsers + 3] = "jorge.gomez";
     contrasenas[cantidadUsers + 3] = "Claves123.";
     tiposUsers[cantidadUsers + 3] = 2;
 
